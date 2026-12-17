@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Structured output | AI Engineer Course</title>
+<meta name="description" content="Get JSON your code can trust, for extraction, classification and form-filling.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Structured output | AI Engineer Course">
+<meta property="og:description" content="Get JSON your code can trust, for extraction, classification and form-filling.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#prompting">Prompting and structured output</a></nav>
+    <h1>Structured output</h1>
+    <p class="lede">Get JSON your code can trust, for extraction, classification and form-filling.</p>
+    <div class="facts"><span><b>8 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="structured-output" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Most AI features feed other code. A reply your program can parse every time is worth more than a beautiful paragraph.</p></div>
+      <section><h2 id="ask-for-a-schema-not-a-vibe">Ask for a schema, not a vibe</h2><p>Define the exact fields and types you need. Many model APIs can constrain output to a JSON schema (often called structured outputs or JSON mode); use that when it&#x27;s available, and still validate.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">from pydantic import BaseModel
+from typing import Literal
+
+class Triage(BaseModel):
+    category: Literal[&quot;billing&quot;, &quot;bug&quot;, &quot;account&quot;, &quot;other&quot;]
+    urgency: Literal[&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;]
+    summary: str
+
+result = Triage.model_validate_json(llm_json_reply)</code></pre></div></section><section><h2 id="design-schemas-the-model-can-fill">Design schemas the model can fill</h2><ul><li>Use enums for categories instead of free text.</li><li>Allow <code>null</code> or an &#x27;unknown&#x27; option so the model isn&#x27;t forced to invent a value.</li><li>Keep nesting shallow and field names self-explanatory.</li><li>Put a short reasoning field before the decision if you want the model to think first.</li></ul></section><section><h2 id="when-parsing-fails">When parsing fails</h2><ol><li>Validate the reply.</li><li>If it fails, send the error back once and ask for a corrected version.</li><li>If it still fails, fall back: a default, a human queue or a clear error.</li></ol></section><section><h2 id="common-uses">Common uses</h2><ul><li>Extracting fields from invoices, resumes or emails.</li><li>Classifying and routing support tickets.</li><li>Turning a request into parameters for a search or an API call.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Parsing model output with regular expressions.</li><li>Forcing a value when the source doesn&#x27;t contain it, which invites invention.</li><li>Trusting schema-constrained output without checking the values make sense.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Extract structured data from 20 real documents and measure field accuracy.</li><li>Handle a validation failure with one repair attempt and a fallback.</li><li>Explain why an &#x27;unknown&#x27; option reduces hallucinated values.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you get reliable JSON from an LLM?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Use the provider&#x27;s structured output or JSON schema feature where available, give a clear schema with enums and nullable fields, validate every reply, retry once with the error, and have a fallback.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why include an &#x27;unknown&#x27; or null option in an extraction schema?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Without it the model may fill every field even when the document doesn&#x27;t say, inventing values. A permitted &#x27;unknown&#x27; lets it be honest, and you can route those cases for review.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Schema-constrained output passed validation but the data is wrong. Why?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Constraining format doesn&#x27;t guarantee correct content. The model can still misread the source or guess. Check values against the source, add business-rule validation and measure field-level accuracy with evals.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you measure an extraction system&#x27;s quality?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Build a labelled set of real documents, compute per-field precision and recall or exact match, look at errors by field and document type, and track the rate of &#x27;unknown&#x27; and failed parses.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=structured-output">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="prompting.html"><small>Previous</small><strong>Prompting</strong></a><a class="next" href="embeddings-search.html"><small>Next</small><strong>Embeddings and search</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#ask-for-a-schema-not-a-vibe">Ask for a schema, not a vibe</a></li><li><a href="#design-schemas-the-model-can-fill">Design schemas the model can fill</a></li><li><a href="#when-parsing-fails">When parsing fails</a></li><li><a href="#common-uses">Common uses</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

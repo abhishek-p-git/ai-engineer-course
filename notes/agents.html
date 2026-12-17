@@ -2,96 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agents and tool use | AI Engineer Course</title>
-<meta name="description" content="Letting models call tools, take steps and finish tasks, with you still in control.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Agents and tool use | AI Engineer Course">
-<meta property="og:description" content="Letting models call tools, take steps and finish tasks, with you still in control.">
-<meta property="og:type" content="website">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css">
+<title>Moved | AI Engineer Course</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="../ml/notes/agents.html">
+<script>location.replace("../ml/notes/agents.html" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=../ml/notes/agents.html">
 </head>
-<body class="">
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
-  </div>
-</header>
-<main id="main">
-<div class="read-progress" aria-hidden="true"></div>
-<div class="wrap">
-  <header class="note-head page-enter">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#agents">Agents and tool use</a></nav>
-    <h1>Agents and tool use</h1>
-    <p class="lede">Letting models call tools, take steps and finish tasks, with you still in control.</p>
-    <div class="facts"><span><b>16 hours</b> of study</span><span><b>3</b> videos</span><span><b>6</b> interview questions</span>
-    <button class="btn btn-outline mark-btn" type="button" data-mark="agents" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
-  </header>
-  <div class="note-layout">
-    <article class="prose read page-enter-2" data-article>
-      <div class="why"><h2>Why it matters</h2><p>Agents turn a model from a writer into a doer. They are also where reliability, cost and safety problems multiply, so engineers who build them carefully are in demand.</p></div>
-      <section><h2 id="tool-calling">Tool calling</h2><p>You describe tools with a name, a description and a JSON schema for the arguments. The model decides when to call one and with what arguments. Your code runs the tool and returns the result.</p>
-<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">tools = [{
-    &quot;name&quot;: &quot;get_weather&quot;,
-    &quot;description&quot;: &quot;Current weather for a city.&quot;,
-    &quot;input_schema&quot;: {
-        &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;}},
-        &quot;required&quot;: [&quot;city&quot;],
-    },
-}]</code></pre></div></section><section><h2 id="the-agent-loop">The agent loop</h2><ol><li>Send the goal, history and tool definitions to the model.</li><li>If it asks for a tool, run it and append the result.</li><li>Repeat until the model answers or a step limit is reached.</li></ol>
-<div class="tip"><p>Always set a maximum number of steps and a cost budget. Loops that never end are the classic agent bug.</p></div></section><section><h2 id="workflows-before-agents">Workflows before agents</h2><p>Many tasks are a fixed sequence: classify, retrieve, draft, check. A workflow you write in code is cheaper, faster and easier to test than an open-ended agent. Reach for an agent when the steps genuinely can&#x27;t be known in advance.</p>
-<ul><li><strong>Prompt chaining</strong>: one call&#x27;s output feeds the next.</li><li><strong>Routing</strong>: classify the input, then send it down the right path.</li><li><strong>Parallelisation</strong>: run independent calls at once and combine them.</li><li><strong>Evaluator-optimiser</strong>: one call drafts, another critiques.</li></ul></section><section><h2 id="model-context-protocol">Model Context Protocol</h2><p>MCP is an open standard for connecting models to tools and data. An MCP server exposes tools and resources once, and any MCP-capable client can use them, instead of writing a custom integration for each app.</p></section><section><h2 id="safety-and-control">Safety and control</h2><ul><li>Give each tool the least permission it needs.</li><li>Ask a human before actions that spend money, send messages or delete data.</li><li>Treat tool results as untrusted input; they can contain prompt injection.</li><li>Log every step so you can replay and debug a run.</li></ul></section>
-      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Building a fully autonomous agent where a three-step workflow would do.</li><li>Vague tool descriptions, so the model picks the wrong tool.</li><li>No step limit, timeout or budget.</li></ul></section>
-      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Implement a tool-calling loop without a framework.</li><li>Explain when a workflow beats an agent.</li><li>Write an MCP server with one useful tool.</li></ul></section>
-      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=sal78ACtGTc" target="_blank" rel="noopener">
-  <span class="thumb"><img src="https://i.ytimg.com/vi/sal78ACtGTc/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
-  <span><span class="video-title">What&#x27;s next for AI agentic workflows ft. Andrew Ng of AI Fund</span>
-  <span class="video-meta"><span>Sequoia Capital</span><span class="tag">Talk</span></span>
-  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
-</a></li><li><a class="video" href="https://www.youtube.com/watch?v=LP5OCa20Zpg" target="_blank" rel="noopener">
-  <span class="thumb"><img src="https://i.ytimg.com/vi/LP5OCa20Zpg/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
-  <span><span class="video-title">Tips for building AI agents</span>
-  <span class="video-meta"><span>Anthropic</span><span class="tag">Discussion</span></span>
-  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
-</a></li><li><a class="video" href="https://www.youtube.com/watch?v=N3vHJcHBS-w" target="_blank" rel="noopener">
-  <span class="thumb"><img src="https://i.ytimg.com/vi/N3vHJcHBS-w/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
-  <span><span class="video-title">Model Context Protocol (MCP) Explained in 20 Minutes</span>
-  <span class="video-meta"><span>Shaw Talebi</span><span class="tag">Explainer</span></span>
-  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
-</a></li></ul></section>
-      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an AI agent?</span><span class="lvl">Easy</span></summary>
-  <div class="a"><p>A system where a model decides which actions to take, uses tools, observes results and loops until a goal is met, rather than producing a single response.</p></div>
-</details><details class="qa" data-level="easy">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">How does tool or function calling work?</span><span class="lvl">Easy</span></summary>
-  <div class="a"><p>You pass tool names, descriptions and argument schemas. The model returns a structured call instead of text when a tool would help. Your code executes it and sends back the result for the model to continue.</p></div>
-</details><details class="qa" data-level="medium">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">When would you not use an agent?</span><span class="lvl">Medium</span></summary>
-  <div class="a"><p>When the steps are known in advance, latency or cost must be predictable, or errors are expensive. A deterministic workflow with a few model calls is easier to test and cheaper.</p></div>
-</details><details class="qa" data-level="medium">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is MCP?</span><span class="lvl">Medium</span></summary>
-  <div class="a"><p>The Model Context Protocol, an open standard where servers expose tools, resources and prompts, and clients (AI apps) connect to them. It replaces one-off integrations with a shared interface.</p></div>
-</details></div>
-      <p style="margin-top:18px"><a href="../interview.html?topic=agents">All 6 questions on this topic</a></p></section>
-      <nav class="pager" aria-label="Next and previous topics"><a href="rag.html"><small>Previous</small><strong>Retrieval-augmented generation</strong></a><a class="next" href="fine-tuning.html"><small>Next</small><strong>Fine-tuning</strong></a></nav>
-    </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tool-calling">Tool calling</a></li><li><a href="#the-agent-loop">The agent loop</a></li><li><a href="#workflows-before-agents">Workflows before agents</a></li><li><a href="#model-context-protocol">Model Context Protocol</a></li><li><a href="#safety-and-control">Safety and control</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
-  </div>
-</div>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <span>Free and open. Your progress stays in this browser.</span>
-    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
-  </div>
-</footer>
-<script>window.AEC = { modules: ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"] };</script>
-<script src="../assets/js/site.js" defer></script>
-</body>
+<body><p>This page moved to the <a href="../ml/notes/agents.html">AI/ML engineer track</a>.</p></body>
 </html>

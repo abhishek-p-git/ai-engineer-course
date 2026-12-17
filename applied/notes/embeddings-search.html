@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Embeddings and search | AI Engineer Course</title>
+<meta name="description" content="Search by meaning, not just keywords, using embedding APIs and a vector store.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Embeddings and search | AI Engineer Course">
+<meta property="og:description" content="Search by meaning, not just keywords, using embedding APIs and a vector store.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#retrieval">Search and RAG</a></nav>
+    <h1>Embeddings and search</h1>
+    <p class="lede">Search by meaning, not just keywords, using embedding APIs and a vector store.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="embeddings-search" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Semantic search is the retrieval half of RAG and powers recommendations, deduplication and &#x27;find similar&#x27; features, all without training anything.</p></div>
+      <section><h2 id="what-an-embedding-is">What an embedding is</h2><p>An embedding API turns text into a list of numbers (a vector). Texts with similar meaning get vectors that point in similar directions, so &#x27;reset my password&#x27; lands near &#x27;I can&#x27;t log in&#x27;.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">vecs = embed([&quot;reset my password&quot;, &quot;I can&#x27;t log in&quot;, &quot;pizza recipe&quot;])
+print(cosine(vecs[0], vecs[1]))   # high
+print(cosine(vecs[0], vecs[2]))   # low</code></pre></div></section><section><h2 id="where-to-store-vectors">Where to store vectors</h2><ul><li><strong>In memory</strong> (for example with FAISS) for prototypes and small sets.</li><li><strong>pgvector</strong> if you already run Postgres: one database for data and vectors.</li><li><strong>A managed vector database</strong> when you need scale, filtering and operations handled for you.</li></ul>
+<div class="tip"><p>Store metadata such as source, date and access rights next to every vector. You&#x27;ll need it for filters and citations.</p></div></section><section><h2 id="hybrid-search-and-reranking">Hybrid search and reranking</h2><p>Keyword search (BM25) is better for exact terms like error codes, product names and IDs. Combine keyword and vector results, then use a reranker model or API to reorder the top 20 to 50 before you pick the best few.</p></section><section><h2 id="measuring-search">Measuring search</h2><p>Write 30 to 50 real questions with the document that should answer each. Measure <strong>recall@k</strong> (was the right document in the top k?) before and after every change.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Mixing vectors from two embedding models in one index.</li><li>Skipping access filters, so users find documents they shouldn&#x27;t see.</li><li>Judging search quality by trying three queries by hand.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build semantic search over 1,000 documents with metadata filters.</li><li>Show a query where hybrid search beats vector search.</li><li>Measure recall@5 on a small labelled question set.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an embedding, in practical terms?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A vector produced by an embedding model so that texts with similar meaning are close together. You store vectors for your documents and find the nearest ones to a query&#x27;s vector.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">pgvector or a dedicated vector database?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>pgvector is simplest when you already use Postgres and have moderate scale, since data, metadata and vectors live together with transactions. A dedicated service helps with very large indexes, high query rates or when you want it fully managed.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">When does keyword search beat vector search?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>For exact strings like error codes, part numbers, names and rare terms. Hybrid search combines both and usually beats either alone.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">You change embedding models. What happens to your index?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Every document must be re-embedded and the index rebuilt, because vectors from different models aren&#x27;t comparable. Plan it as a migration and compare recall before switching.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=embeddings-search">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="structured-output.html"><small>Previous</small><strong>Structured output</strong></a><a class="next" href="rag.html"><small>Next</small><strong>Retrieval-augmented generation</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-an-embedding-is">What an embedding is</a></li><li><a href="#where-to-store-vectors">Where to store vectors</a></li><li><a href="#hybrid-search-and-reranking">Hybrid search and reranking</a></li><li><a href="#measuring-search">Measuring search</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

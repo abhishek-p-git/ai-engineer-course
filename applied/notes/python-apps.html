@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python for AI apps | AI Engineer Course</title>
+<meta name="description" content="The Python you need to build services around models, without the data-science detour.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Python for AI apps | AI Engineer Course">
+<meta property="og:description" content="The Python you need to build services around models, without the data-science detour.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#builder">Software foundations</a></nav>
+    <h1>Python for AI apps</h1>
+    <p class="lede">The Python you need to build services around models, without the data-science detour.</p>
+    <div class="facts"><span><b>14 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="python-apps" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Almost every AI feature is ordinary software: input validation, API calls, error handling and tests. Models are one call inside it.</p></div>
+      <section><h2 id="the-core-you-actually-need">The core you actually need</h2><ul><li>Functions, classes and modules, and when a plain function is enough.</li><li>Type hints everywhere. They make code readable and let tools catch mistakes.</li><li><code>dataclasses</code> for simple records, Pydantic models for data that comes from outside.</li><li>Exceptions: raise specific errors, catch them where you can do something useful.</li><li>f-strings, list and dict comprehensions, and <code>pathlib</code> for files.</li></ul></section><section><h2 id="project-hygiene">Project hygiene</h2><p>Keep each project in its own virtual environment and pin its dependencies. Use a tool such as <code>uv</code> or <code>pip</code> with a lock file so a teammate gets the same versions.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-text">my-app/
+  pyproject.toml
+  src/my_app/
+    __init__.py
+    main.py
+    llm.py
+  tests/
+    test_llm.py
+  .env.example</code></pre></div>
+<div class="tip"><p>Never commit API keys. Read them from environment variables and commit only a <code>.env.example</code> with empty values.</p></div></section><section><h2 id="validating-data-with-pydantic">Validating data with Pydantic</h2><p>Data from users, files and models is untrusted. Pydantic turns it into typed objects or tells you exactly what is wrong.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">from pydantic import BaseModel, Field
+
+class Ticket(BaseModel):
+    title: str
+    priority: int = Field(ge=1, le=4)
+    tags: list[str] = []
+
+ticket = Ticket.model_validate_json(raw_json)  # raises ValidationError if bad</code></pre></div></section><section><h2 id="async-briefly">async, briefly</h2><p>Model calls are slow network calls. <code>async</code> lets one process wait on many of them at once instead of one after another.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">import asyncio
+
+async def summarise_all(docs):
+    tasks = [summarise(d) for d in docs]
+    return await asyncio.gather(*tasks)</code></pre></div>
+<p>Use async when you make many concurrent calls or run an async web framework. For a simple script, plain synchronous code is fine.</p></section><section><h2 id="testing-code-that-calls-models">Testing code that calls models</h2><ul><li>Keep the model call behind one small function so tests can replace it with a fake.</li><li>Unit-test everything around the call: parsing, validation, retries, formatting.</li><li>Keep a separate, slower eval suite for answer quality (see the Evals notes).</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Installing everything globally, then fighting version conflicts.</li><li>Passing raw dicts around instead of validated models.</li><li>Hard-coding API keys in source files or notebooks.</li><li>Calling a model in a loop one item at a time when calls could run concurrently.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Set up a new project with a virtual environment and a lock file.</li><li>Validate a nested JSON payload with Pydantic and show a helpful error.</li><li>Run ten slow API calls concurrently with asyncio.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why validate model output with something like Pydantic?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A model can return text that looks right but has missing fields, wrong types or extra keys. Validation turns that into a clear error you can retry or handle, instead of a crash three functions later.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">When would you use async in an AI service?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>When one request fans out to several slow I/O calls, such as retrieval plus a model call plus a tool call, or when the web framework is async. It improves throughput while waiting on the network; it does not speed up CPU-bound work.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you keep API keys safe in a Python project?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Read them from environment variables or a secrets manager, never commit them, add <code>.env</code> to <code>.gitignore</code>, rotate any key that leaks, and give each environment its own key with the least access it needs.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you unit-test a function that calls an LLM?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Wrap the call in a small client function, inject or patch it in tests with a fake that returns fixed text, and assert on the surrounding logic. Test real model quality separately with evals.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=python-apps">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a class="next" href="web-apis.html"><small>Next</small><strong>Web APIs and backends</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-core-you-actually-need">The core you actually need</a></li><li><a href="#project-hygiene">Project hygiene</a></li><li><a href="#validating-data-with-pydantic">Validating data with Pydantic</a></li><li><a href="#async-briefly">async, briefly</a></li><li><a href="#testing-code-that-calls-models">Testing code that calls models</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

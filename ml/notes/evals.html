@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evaluating AI systems | AI Engineer Course</title>
+<meta name="description" content="Measuring whether your AI feature actually works, and catching it when it stops working.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Evaluating AI systems | AI Engineer Course">
+<meta property="og:description" content="Measuring whether your AI feature actually works, and catching it when it stops working.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>AI/ML</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#adapt">Fine-tuning and evals</a></nav>
+    <h1>Evaluating AI systems</h1>
+    <p class="lede">Measuring whether your AI feature actually works, and catching it when it stops working.</p>
+    <div class="facts"><span><b>12 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="evals" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Without evals, every prompt or model change is a guess. Teams that evaluate well ship faster because they can change things with confidence.</p></div>
+      <section><h2 id="start-from-real-failures">Start from real failures</h2><p>Read real outputs. Note what goes wrong and group the failures into categories. Each category becomes something you test. This error analysis beats any generic metric.</p></section><section><h2 id="three-kinds-of-checks">Three kinds of checks</h2><ul><li><strong>Code-based checks</strong>: valid JSON, required fields, length, banned phrases, exact matches. Cheap and reliable; use them wherever possible.</li><li><strong>LLM-as-judge</strong>: a model scores outputs against a clear rubric. Good for tone, faithfulness and helpfulness, but validate the judge against human labels.</li><li><strong>Human review</strong>: the gold standard for hard cases and for calibrating the judge.</li></ul></section><section><h2 id="a-simple-eval-harness">A simple eval harness</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">cases = load_jsonl(&quot;evals/support.jsonl&quot;)
+results = []
+for case in cases:
+    out = app(case[&quot;input&quot;])
+    results.append({
+        &quot;id&quot;: case[&quot;id&quot;],
+        &quot;valid_json&quot;: is_valid_json(out),
+        &quot;correct_category&quot;: parse(out)[&quot;category&quot;] == case[&quot;expected&quot;],
+    })
+print(summarise(results))</code></pre></div>
+<div class="tip"><p>Run the suite on every prompt or model change, like unit tests. Keep it fast enough that people actually run it.</p></div></section><section><h2 id="online-evaluation">Online evaluation</h2><p>After launch, log inputs and outputs, sample them for review, and track signals such as thumbs up or down, edits, retries and escalations. Feed new failures back into the offline set.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Relying only on public benchmarks.</li><li>Using an LLM judge you never checked against humans.</li><li>Eval sets so small that noise looks like progress.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build a 50-case eval set from real or realistic inputs.</li><li>Write a judge prompt and measure its agreement with your labels.</li><li>Add evals to CI so regressions block a merge.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=eLXF0VojuSs" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/eLXF0VojuSs/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">How to Construct Domain Specific LLM Evaluation Systems: Hamel Husain and Emil Sedgh</span>
+  <span class="video-meta"><span>AI Engineer</span><span class="tag">Talk</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why are public benchmarks not enough?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>They measure general ability on someone else&#x27;s tasks and are often contaminated in training data. Your product depends on your inputs, formats and failure costs, which only a task-specific eval captures.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is LLM-as-a-judge and what are its risks?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Using a model to grade outputs against a rubric. Risks include position and length bias, preferring its own style, and inconsistency. Mitigate with clear binary criteria, swapped order, and measuring agreement with human labels.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you evaluate a summarisation feature?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Define what matters (faithfulness, coverage, length, tone), build a set of real documents, use code checks for length and format, an LLM judge for faithfulness with a validated rubric, and human review on a sample.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between offline and online evaluation?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Offline runs a fixed test set before release to catch regressions. Online measures behaviour with real users after release through logs, feedback and A/B tests.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=evals">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="fine-tuning.html"><small>Previous</small><strong>Fine-tuning</strong></a><a class="next" href="llmops.html"><small>Next</small><strong>MLOps, LLMOps and deployment</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#start-from-real-failures">Start from real failures</a></li><li><a href="#three-kinds-of-checks">Three kinds of checks</a></li><li><a href="#a-simple-eval-harness">A simple eval harness</a></li><li><a href="#online-evaluation">Online evaluation</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-progress-v1", "modules": ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

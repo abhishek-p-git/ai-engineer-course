@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How LLMs behave | AI Engineer Course</title>
+<meta name="description" content="A builder&#x27;s view of language models: tokens, context, randomness, cost and the ways they fail.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="How LLMs behave | AI Engineer Course">
+<meta property="og:description" content="A builder&#x27;s view of language models: tokens, context, randomness, cost and the ways they fail.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#models">How LLMs behave</a></nav>
+    <h1>How LLMs behave</h1>
+    <p class="lede">A builder&#x27;s view of language models: tokens, context, randomness, cost and the ways they fail.</p>
+    <div class="facts"><span><b>12 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="llm-basics" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>You don&#x27;t need to train a model to build with one, but you do need to predict how it behaves. That is what keeps features reliable and affordable.</p></div>
+      <section><h2 id="tokens-and-context">Tokens and context</h2><p>Models read and write tokens, which are word pieces. A rough rule for English is about four characters per token. Everything you send (instructions, history, documents) and everything the model writes counts toward the <strong>context window</strong> and the bill.</p>
+<div class="tip"><p>Long prompts are slower and cost more on every call. Send what the task needs, not everything you have.</p></div></section><section><h2 id="messages-and-roles">Messages and roles</h2><ul><li><strong>System</strong>: standing instructions such as role, rules and format.</li><li><strong>User</strong>: what the person asked.</li><li><strong>Assistant</strong>: earlier model replies, so the model sees the conversation.</li></ul>
+<p>The model has no memory between calls. A chat &#x27;remembers&#x27; only because you resend the history each time.</p></section><section><h2 id="randomness">Randomness</h2><p>Models pick each next token from a probability distribution. <strong>Temperature</strong> controls how adventurous that choice is: near 0 for extraction and classification, higher for brainstorming. Even at 0, outputs can differ slightly, so design for variation.</p></section><section><h2 id="how-they-fail">How they fail</h2><ul><li><strong>Hallucination</strong>: confident, fluent and wrong, especially on facts, numbers and citations.</li><li><strong>Stale knowledge</strong>: they know nothing after their training cut-off unless you provide it.</li><li><strong>Instruction drift</strong>: long or conflicting prompts get partly ignored.</li><li><strong>Prompt injection</strong>: text inside documents or web pages can try to give the model new orders.</li></ul></section><section><h2 id="choosing-a-model">Choosing a model</h2><p>Compare candidates on your own examples, not on leaderboards alone. Weigh quality, latency, price per million tokens, context length, tool-calling support, data-handling terms and whether you need to run it yourself. Start with a strong model to prove the feature, then try cheaper ones against your evals.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Treating the model as a database of facts.</li><li>Resending a huge chat history on every turn without trimming or summarising.</li><li>Picking a model from a leaderboard without testing it on your task.</li><li>Ignoring the provider&#x27;s data retention and privacy terms.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Estimate the token count and cost of a request before sending it.</li><li>Explain why the same prompt can give different answers.</li><li>Compare two models on ten of your own examples and justify a choice.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is a context window?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>The maximum number of tokens a model can consider in one request, counting the input (instructions, history, documents) and the output. Anything beyond it must be trimmed, summarised or retrieved selectively.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why does an LLM sometimes give different answers to the same prompt?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>It samples each token from a probability distribution. Temperature and other sampling settings control the spread; even at low temperature, small differences can appear. Features should tolerate variation or constrain output.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is a hallucination and how do you reduce it?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>A fluent but unsupported or false answer. Reduce it by grounding the model in retrieved sources, asking it to cite them and to say when it doesn&#x27;t know, constraining output formats, and checking claims with code or evals.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you decide between a large and a small model?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Build an eval set from real tasks, measure quality, latency and cost per request for each, and pick the cheapest model that meets the quality bar. Route only hard requests to the larger model if needed.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=llm-basics">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="web-apis.html"><small>Previous</small><strong>Web APIs and backends</strong></a><a class="next" href="prompting.html"><small>Next</small><strong>Prompting</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tokens-and-context">Tokens and context</a></li><li><a href="#messages-and-roles">Messages and roles</a></li><li><a href="#randomness">Randomness</a></li><li><a href="#how-they-fail">How they fail</a></li><li><a href="#choosing-a-model">Choosing a model</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

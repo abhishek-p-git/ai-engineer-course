@@ -2,91 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Python for AI engineering | AI Engineer Course</title>
-<meta name="description" content="The language almost every AI library speaks. Learn it well enough that it stops being the hard part.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Python for AI engineering | AI Engineer Course">
-<meta property="og:description" content="The language almost every AI library speaks. Learn it well enough that it stops being the hard part.">
-<meta property="og:type" content="website">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css">
+<title>Moved | AI Engineer Course</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="../ml/notes/python.html">
+<script>location.replace("../ml/notes/python.html" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=../ml/notes/python.html">
 </head>
-<body class="">
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
-  </div>
-</header>
-<main id="main">
-<div class="read-progress" aria-hidden="true"></div>
-<div class="wrap">
-  <header class="note-head page-enter">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#foundations">Foundations</a></nav>
-    <h1>Python for AI engineering</h1>
-    <p class="lede">The language almost every AI library speaks. Learn it well enough that it stops being the hard part.</p>
-    <div class="facts"><span><b>20 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
-    <button class="btn btn-outline mark-btn" type="button" data-mark="python" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
-  </header>
-  <div class="note-layout">
-    <article class="prose read page-enter-2" data-article>
-      <div class="why"><h2>Why it matters</h2><p>Model APIs, data tools, training frameworks and serving stacks are all Python-first. Fluency here makes every later stage faster.</p></div>
-      <section><h2 id="the-core-you-actually-need">The core you actually need</h2><p>You don&#x27;t need every corner of Python. You need to read and write everyday code without looking things up.</p>
-<ul><li>Built-in types: <code>list</code>, <code>dict</code>, <code>set</code>, <code>tuple</code> and when each one fits</li><li>Functions with default and keyword arguments, plus <code>*args</code> and <code>**kwargs</code></li><li>Comprehensions and generators for transforming data</li><li>Classes and <code>dataclasses</code> for holding structured state</li><li>Exceptions, context managers (<code>with</code>) and type hints</li></ul></section><section><h2 id="project-hygiene">Project hygiene</h2><p>Real projects live in virtual environments with pinned dependencies. Keep secrets like API keys in environment variables, never in code.</p>
-<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-bash">python -m venv .venv
-source .venv/bin/activate
-pip install numpy pandas
-pip freeze &gt; requirements.txt</code></pre></div></section><section><h2 id="numpy-and-pandas">NumPy and pandas</h2><p>NumPy gives you fast arrays and vectorised maths. pandas gives you labelled tables. Prefer whole-array operations over Python loops; they are often 100 times faster.</p>
-<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">import numpy as np
-import pandas as pd
-
-x = np.random.randn(1000, 3)
-print(x.mean(axis=0))          # column means, no loop
-
-df = pd.read_csv(&quot;reviews.csv&quot;)
-df = df.dropna(subset=[&quot;text&quot;])
-df[&quot;length&quot;] = df[&quot;text&quot;].str.len()
-print(df.groupby(&quot;rating&quot;)[&quot;length&quot;].mean())</code></pre></div></section><section><h2 id="async-briefly">Async, briefly</h2><p>LLM apps spend most of their time waiting on the network. <code>asyncio</code> lets one process wait on many requests at once, which matters when you call a model for hundreds of documents.</p>
-<div class="tip"><p>Learn <code>async</code>/<code>await</code> once you are comfortable with functions. You will meet it again in FastAPI and in batch LLM calls.</p></div></section>
-      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Using mutable default arguments like <code>def f(x=[])</code>.</li><li>Looping over DataFrame rows instead of using vectorised columns.</li><li>Installing packages globally, then losing track of versions.</li></ul></section>
-      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Write a small CLI tool with functions, a class and tests.</li><li>Load, clean and summarise a CSV with pandas in under 20 lines.</li><li>Explain the difference between a list and a generator.</li></ul></section>
-      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=rfscVS0vtbw" target="_blank" rel="noopener">
-  <span class="thumb"><img src="https://i.ytimg.com/vi/rfscVS0vtbw/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
-  <span><span class="video-title">Learn Python - Full Course for Beginners</span>
-  <span class="video-meta"><span>freeCodeCamp.org</span><span class="tag">Course</span></span>
-  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
-</a></li></ul></section>
-      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between a list and a tuple?</span><span class="lvl">Easy</span></summary>
-  <div class="a"><p>Lists are mutable and tuples are immutable. Tuples can be dictionary keys and signal fixed-size records; lists suit collections that grow or change.</p></div>
-</details><details class="qa" data-level="medium">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">What does the GIL mean for AI workloads?</span><span class="lvl">Medium</span></summary>
-  <div class="a"><p>The Global Interpreter Lock lets only one thread run Python bytecode at a time. It rarely hurts AI work: NumPy and PyTorch release it inside C/CUDA code, and network-bound LLM calls are best handled with asyncio or threads anyway. CPU-heavy pure-Python work needs multiprocessing.</p></div>
-</details><details class="qa" data-level="easy">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">When would you use a generator?</span><span class="lvl">Easy</span></summary>
-  <div class="a"><p>When you process a stream or large dataset and don&#x27;t need everything in memory at once, such as reading a big file line by line or yielding batches for training.</p></div>
-</details><details class="qa" data-level="medium">
-  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why is vectorised NumPy code faster than a Python loop?</span><span class="lvl">Medium</span></summary>
-  <div class="a"><p>The work runs in optimised C over contiguous memory, often with SIMD instructions, instead of paying Python&#x27;s per-element interpreter overhead.</p></div>
-</details></div>
-      <p style="margin-top:18px"><a href="../interview.html?topic=python">All 5 questions on this topic</a></p></section>
-      <nav class="pager" aria-label="Next and previous topics"><a class="next" href="math.html"><small>Next</small><strong>Maths for machine learning</strong></a></nav>
-    </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-core-you-actually-need">The core you actually need</a></li><li><a href="#project-hygiene">Project hygiene</a></li><li><a href="#numpy-and-pandas">NumPy and pandas</a></li><li><a href="#async-briefly">Async, briefly</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
-  </div>
-</div>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <span>Free and open. Your progress stays in this browser.</span>
-    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
-  </div>
-</footer>
-<script>window.AEC = { modules: ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"] };</script>
-<script src="../assets/js/site.js" defer></script>
-</body>
+<body><p>This page moved to the <a href="../ml/notes/python.html">AI/ML engineer track</a>.</p></body>
 </html>

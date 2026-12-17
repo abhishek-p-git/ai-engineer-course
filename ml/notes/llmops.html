@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MLOps, LLMOps and deployment | AI Engineer Course</title>
+<meta name="description" content="Getting models out of notebooks and keeping them healthy in production.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="MLOps, LLMOps and deployment | AI Engineer Course">
+<meta property="og:description" content="Getting models out of notebooks and keeping them healthy in production.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>AI/ML</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#ship">Shipping to production</a></nav>
+    <h1>MLOps, LLMOps and deployment</h1>
+    <p class="lede">Getting models out of notebooks and keeping them healthy in production.</p>
+    <div class="facts"><span><b>24 hours</b> of study</span><span><b>3</b> videos</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="llmops" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Most of an AI engineer&#x27;s job happens after the demo: serving, monitoring, cost control and safe rollouts.</p></div>
+      <section><h2 id="serving">Serving</h2><p>Wrap model logic in an API. FastAPI is a common choice: typed requests, async support and automatic docs. Stream tokens to the client so users see progress immediately.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Ask(BaseModel):
+    question: str
+
+@app.post(&quot;/ask&quot;)
+async def ask(body: Ask):
+    return {&quot;answer&quot;: await rag_answer(body.question)}</code></pre></div></section><section><h2 id="packaging-and-deploying">Packaging and deploying</h2><ul><li>Package the service in a Docker image with pinned dependencies.</li><li>Keep secrets in a secret manager, not in the image.</li><li>Deploy with CI/CD and roll out gradually behind a flag.</li><li>Self-hosting open models? Use a dedicated inference server for batching and GPU efficiency.</li></ul></section><section><h2 id="tracking-and-reproducibility">Tracking and reproducibility</h2><p>For trained models, track experiments, data versions and metrics, and keep a registry of which model is in production. For LLM apps, version prompts and configuration the same way.</p></section><section><h2 id="observability">Observability</h2><ul><li>Trace every model call: input, output, latency, tokens and cost.</li><li>Watch error rates, timeouts and rate limits.</li><li>Monitor quality signals and data drift over time.</li><li>Alert on cost spikes, not just outages.</li></ul></section><section><h2 id="cost-and-latency">Cost and latency</h2><ul><li>Route easy requests to smaller, cheaper models.</li><li>Cache repeated prompts and use provider prompt caching.</li><li>Trim context: fewer, better retrieved chunks.</li><li>Batch offline jobs and stream interactive ones.</li></ul></section><section><h2 id="security">Security</h2><p>Defend against prompt injection, data leakage through outputs or logs, and abuse such as scraping or jailbreaking. Rate-limit users, redact sensitive data, and keep a human in the loop for high-stakes actions.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>No tracing, so failures can&#x27;t be reproduced.</li><li>Shipping a prompt change straight to all users.</li><li>Logging raw user data with personal information.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Containerise and deploy an LLM API with streaming.</li><li>Add tracing and a cost dashboard.</li><li>Describe a safe rollout and rollback plan.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=tLKKmouUams" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/tLKKmouUams/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">FastAPI Course for Beginners</span>
+  <span class="video-meta"><span>freeCodeCamp.org</span><span class="tag">Course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=3c-iBn73dDE" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/3c-iBn73dDE/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Docker Tutorial for Beginners [FULL COURSE in 3 Hours]</span>
+  <span class="video-meta"><span>TechWorld with Nana</span><span class="tag">Course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=-dJPoLm_gtE" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/-dJPoLm_gtE/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">MLOps Course – Build Machine Learning Production Grade Projects</span>
+  <span class="video-meta"><span>freeCodeCamp.org</span><span class="tag">Course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is model drift and how do you detect it?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Production data or user behaviour shifts away from what the model was built for, so quality drops. Detect it by monitoring input distributions, output distributions, quality metrics on sampled traffic and user feedback over time.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you reduce LLM latency?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Stream tokens, use smaller or faster models where quality allows, shorten prompts and retrieved context, cache results and prefixes, run independent calls in parallel and place services close to the model endpoint.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you roll out a new prompt or model safely?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Pass the offline eval suite, then ship behind a feature flag to a small percentage of traffic, compare quality, latency and cost with the current version, and ramp up or roll back based on the data.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What should you log for each LLM call?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A trace id, prompt version, model, inputs and outputs (redacted where needed), token counts, latency, cost, tool calls and errors, so any request can be replayed and analysed.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=llmops">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="evals.html"><small>Previous</small><strong>Evaluating AI systems</strong></a><a class="next" href="system-design.html"><small>Next</small><strong>System design for AI products</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#serving">Serving</a></li><li><a href="#packaging-and-deploying">Packaging and deploying</a></li><li><a href="#tracking-and-reproducibility">Tracking and reproducibility</a></li><li><a href="#observability">Observability</a></li><li><a href="#cost-and-latency">Cost and latency</a></li><li><a href="#security">Security</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-progress-v1", "modules": ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

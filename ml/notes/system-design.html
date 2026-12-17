@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>System design for AI products | AI Engineer Course</title>
+<meta name="description" content="Designing complete AI systems the way interviewers and real teams expect.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="System design for AI products | AI Engineer Course">
+<meta property="og:description" content="Designing complete AI systems the way interviewers and real teams expect.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>AI/ML</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#ship">Shipping to production</a></nav>
+    <h1>System design for AI products</h1>
+    <p class="lede">Designing complete AI systems the way interviewers and real teams expect.</p>
+    <div class="facts"><span><b>16 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="system-design" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Senior AI engineering interviews almost always include a design round. On the job, design decisions decide cost, reliability and user trust.</p></div>
+      <section><h2 id="a-framework-for-any-design-question">A framework for any design question</h2><ol><li><strong>Clarify</strong>: users, use cases, scale, latency and quality bar.</li><li><strong>Define success</strong>: the metrics you would measure offline and online.</li><li><strong>Sketch the flow</strong>: client, API, orchestration, models, data stores.</li><li><strong>Go deep</strong> on the hardest part: retrieval, agents, or serving.</li><li><strong>Cover operations</strong>: evals, monitoring, cost, safety and failure modes.</li><li><strong>Discuss trade-offs</strong> and what you would build first.</li></ol></section><section><h2 id="building-blocks">Building blocks</h2><ul><li>API gateway with auth and rate limits</li><li>Orchestration service for prompts, tools and retries</li><li>Model layer: hosted APIs, self-hosted models, a router between them</li><li>Retrieval: document store, vector index, re-ranker</li><li>Queues for long-running or batch jobs</li><li>Caches for responses, embeddings and prompt prefixes</li><li>Observability: traces, eval dashboards, feedback store</li></ul></section><section><h2 id="example-a-support-assistant">Example: a support assistant</h2><p>Requests arrive from chat. A router classifies intent. Simple FAQs come from a cache. Account questions trigger tool calls to internal APIs with the user&#x27;s own permissions. Policy questions use RAG over the help centre with citations. Risky actions, like refunds above a limit, need human approval. Every turn is traced, sampled for review and scored by an evaluator.</p>
+<div class="tip"><p>Say out loud what you&#x27;d build in week one versus month three. Interviewers value a sensible path more than a perfect diagram.</p></div></section><section><h2 id="trade-offs-to-discuss">Trade-offs to discuss</h2><ul><li>Quality vs latency vs cost when choosing models</li><li>Real-time vs batch processing</li><li>Hosted APIs vs self-hosted models</li><li>Agent autonomy vs predictability</li><li>Freshness of the index vs ingestion cost</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Jumping to a diagram before clarifying requirements.</li><li>Ignoring evaluation and monitoring in the design.</li><li>Forgetting permissions and data privacy.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Design a RAG system for 10 million documents in 45 minutes.</li><li>Estimate tokens, cost and latency for a design.</li><li>Explain how you&#x27;d monitor quality after launch.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=LCEmiRjPEtQ" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/LCEmiRjPEtQ/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Andrej Karpathy: Software Is Changing (Again)</span>
+  <span class="video-meta"><span>Y Combinator</span><span class="tag">Talk</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Design a document Q&amp;A system for a large company.</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Clarify scale, freshness and access rules. Ingest from sources with connectors, chunk and embed, store vectors with permission metadata, use hybrid search plus re-ranking, generate with citations and an &#x27;I don&#x27;t know&#x27; path, cache frequent answers, trace everything, and evaluate retrieval and faithfulness offline and online.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you design an AI coding assistant&#x27;s backend?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Context gathering from the repo (search, embeddings, open files), a model router by task, tool calls for running tests and reading files in a sandbox, streaming responses, strict permissions, latency budgets per feature, telemetry on acceptance rates, and evals built from real tasks.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you estimate the cost of an LLM feature?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Multiply expected requests by average input and output tokens per request and by per-token prices, add retries, tool calls and embedding costs, then apply caching and routing savings. Check against a usage forecast and set budget alerts.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you make an AI system degrade gracefully?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Timeouts and fallbacks to smaller models or cached answers, a non-AI path for core tasks, clear user messaging, circuit breakers on failing dependencies, and queues so spikes delay rather than drop work.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=system-design">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="llmops.html"><small>Previous</small><strong>MLOps, LLMOps and deployment</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#a-framework-for-any-design-question">A framework for any design question</a></li><li><a href="#building-blocks">Building blocks</a></li><li><a href="#example-a-support-assistant">Example: a support assistant</a></li><li><a href="#trade-offs-to-discuss">Trade-offs to discuss</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-progress-v1", "modules": ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

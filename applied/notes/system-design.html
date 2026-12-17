@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI system design | AI Engineer Course</title>
+<meta name="description" content="A repeatable way to design and explain AI features in interviews and design reviews.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="AI system design | AI Engineer Course">
+<meta property="og:description" content="A repeatable way to design and explain AI features in interviews and design reviews.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#design">Product and system design</a></nav>
+    <h1>AI system design</h1>
+    <p class="lede">A repeatable way to design and explain AI features in interviews and design reviews.</p>
+    <div class="facts"><span><b>12 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="system-design" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Applied AI interviews increasingly include a design round. A clear structure shows you can turn a vague idea into something that runs.</p></div>
+      <section><h2 id="a-framework-for-any-design-question">A framework for any design question</h2><ol><li><strong>Clarify</strong>: users, the task, scale, latency and cost limits, data and privacy rules.</li><li><strong>Define success</strong>: the outcome metric and the quality bar.</li><li><strong>Start simple</strong>: one prompt, or retrieval plus a prompt, before agents.</li><li><strong>Draw the flow</strong>: client, backend, retrieval, model, tools, storage.</li><li><strong>Plan quality</strong>: evals, guardrails and human review.</li><li><strong>Plan operations</strong>: tracing, cost, fallbacks and rollout.</li><li><strong>Discuss trade-offs</strong> and what you&#x27;d build next.</li></ol></section><section><h2 id="building-blocks">Building blocks</h2><ul><li>Model APIs, with a router for small and large models.</li><li>Retrieval: document store, embeddings, vector or hybrid index, reranker.</li><li>Tools and MCP servers for actions and live data.</li><li>Queues for long jobs, caches for repeated requests.</li><li>Tracing, eval runner and feedback storage.</li></ul></section><section><h2 id="example-a-support-assistant">Example: a support assistant</h2><p>Classify the question, retrieve from help-centre articles and the customer&#x27;s own order data through permission-checked tools, draft an answer with citations, check it against policy, and either reply or hand off to an agent with a summary. Track resolution rate, escalations, cost and latency.</p></section><section><h2 id="trade-offs-to-discuss">Trade-offs to discuss</h2><ul><li>Bigger model versus routing and smaller models.</li><li>RAG versus long context versus a database query.</li><li>Workflow versus agent.</li><li>Hosted API versus open-weight model on your own infrastructure.</li><li>Automation versus human review.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Jumping to agents and vector databases before clarifying the problem.</li><li>Never mentioning evaluation, cost or failure handling.</li><li>Designing without the privacy and permission rules.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Design a document Q&amp;A system for a 10,000-person company in 30 minutes.</li><li>Explain your design&#x27;s cost per request and how to cut it.</li><li>List the failure modes of your design and their guardrails.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Design a &#x27;chat with your documents&#x27; feature for a company intranet.</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Clarify scale and access rules; ingest and chunk documents with permissions as metadata; hybrid search with reranking; answer with citations and an &#x27;I don&#x27;t know&#x27; path; evals for retrieval and faithfulness; tracing, cost limits and gradual rollout.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Design an email-drafting assistant inside a CRM.</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Pull the thread and customer record through permission-checked tools, draft with the company&#x27;s tone, never send without the user&#x27;s click, log edits as feedback, evaluate with rubric scoring and track how much of each draft users keep.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you decide between a hosted model API and self-hosting an open model?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Compare quality on your evals, total cost at your volume, latency, data privacy and residency needs, the team&#x27;s operations skills and vendor risk. Many teams start hosted and self-host only for specific needs.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What goes into an AI feature&#x27;s design doc?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Problem and users, success metric, scope, architecture diagram, prompts and data, evaluation plan, safety and privacy, cost and latency estimates, rollout and monitoring, risks and open questions.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=system-design">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="ai-product.html"><small>Previous</small><strong>Designing AI products</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#a-framework-for-any-design-question">A framework for any design question</a></li><li><a href="#building-blocks">Building blocks</a></li><li><a href="#example-a-support-assistant">Example: a support assistant</a></li><li><a href="#trade-offs-to-discuss">Trade-offs to discuss</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

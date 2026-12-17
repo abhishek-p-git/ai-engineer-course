@@ -4,7 +4,7 @@
   const root = document.documentElement;
   root.classList.add("js");
 
-  const KEY = "aec-progress-v1";
+  const KEY = (window.AEC && window.AEC.key) || "aec-progress-v1";
   const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { return new Set(); } };
   const save = (set) => { try { localStorage.setItem(KEY, JSON.stringify([...set])); } catch {} };
   let done = load();
@@ -84,6 +84,18 @@
     done = new Set(); save(done); paint();
   });
   paint();
+
+  /* ---------- Track chooser: progress per track ---------- */
+  document.querySelectorAll("[data-track-card]").forEach((card) => {
+    let ids = [], set = new Set();
+    try { ids = JSON.parse(card.dataset.modules || "[]"); } catch {}
+    try { set = new Set(JSON.parse(localStorage.getItem(card.dataset.key) || "[]")); } catch {}
+    const n = ids.filter((m) => set.has(m)).length;
+    const bar = card.querySelector("[data-progress]");
+    const label = card.querySelector("[data-progress-label]");
+    if (bar) bar.style.setProperty("--p", ids.length ? n / ids.length : 0);
+    if (label) label.textContent = n ? `${n} of ${ids.length} modules done` : `${ids.length} modules. Not started yet.`;
+  });
 
   /* ---------- Reading progress + table of contents ---------- */
   const bar = document.querySelector(".read-progress");

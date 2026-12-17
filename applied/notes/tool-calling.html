@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool calling and MCP | AI Engineer Course</title>
+<meta name="description" content="Let a model ask your code to look things up or take actions, in a controlled way.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Tool calling and MCP | AI Engineer Course">
+<meta property="og:description" content="Let a model ask your code to look things up or take actions, in a controlled way.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#agents">Tools and agents</a></nav>
+    <h1>Tool calling and MCP</h1>
+    <p class="lede">Let a model ask your code to look things up or take actions, in a controlled way.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="tool-calling" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Tool calling turns a chatbot into a product feature: it can check an order, query a database or create a ticket, using code you wrote and permissions you control.</p></div>
+      <section><h2 id="how-tool-calling-works">How tool calling works</h2><ol><li>You describe tools to the model: a name, a description and a JSON schema for the arguments.</li><li>The model replies with a request to call a tool and the arguments it chose.</li><li>Your code runs the tool, checks permissions and returns the result.</li><li>The model uses the result to answer or to call another tool.</li></ol>
+<p>The model never runs anything itself. Your code decides what actually happens.</p></section><section><h2 id="describing-a-tool-well">Describing a tool well</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  &quot;name&quot;: &quot;get_order_status&quot;,
+  &quot;description&quot;: &quot;Look up the delivery status of one order. Use when the customer asks where their order is.&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Order number, like A-10293&quot;}
+    },
+    &quot;required&quot;: [&quot;order_id&quot;]
+  }
+}</code></pre></div>
+<div class="tip"><p>Write tool descriptions for a new colleague: what it does, when to use it, and what the arguments look like.</p></div></section><section><h2 id="running-tools-safely">Running tools safely</h2><ul><li>Validate arguments before running anything.</li><li>Check that the signed-in user may do this action on this data.</li><li>Return short, clear errors the model can recover from.</li><li>Ask the user to confirm anything that sends, pays, deletes or can&#x27;t be undone.</li></ul></section><section><h2 id="model-context-protocol">Model Context Protocol</h2><p>MCP is an open protocol for connecting AI apps to tools and data. An MCP <strong>server</strong> exposes tools, resources and prompts; an MCP <strong>client</strong> inside the AI app discovers and calls them. Write a server once and any MCP-capable app can use it.</p>
+<p>Treat third-party MCP servers like any dependency: check who publishes them, what they can access and what data they send out.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Vague tool descriptions, so the model picks the wrong tool.</li><li>Trusting model-chosen arguments without validation.</li><li>Giving a tool broader access than the user has.</li><li>Returning huge raw payloads that flood the context.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Add two tools to a chat app and show the full request and response loop.</li><li>Build a small MCP server that exposes one tool.</li><li>Explain where permission checks belong.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How does tool calling work?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>You give the model tool definitions with names, descriptions and argument schemas. It returns a structured request to call one; your application validates and runs it, then sends the result back so the model can continue.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the Model Context Protocol?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>An open protocol that standardises how AI applications connect to external tools and data. Servers expose tools, resources and prompts; clients in AI apps discover and call them, so one integration works across many apps.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Where should permission checks happen in a tool-calling system?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>In your tool code, against the real user&#x27;s identity and rights, every time a tool runs. Never rely on the prompt or the model to enforce access.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">The model keeps calling the wrong tool. What do you change?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Rewrite tool names and descriptions to be distinct and say when to use each, reduce the number of tools exposed at once, add examples, check argument schemas, and evaluate on a set of real requests.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=tool-calling">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="rag.html"><small>Previous</small><strong>Retrieval-augmented generation</strong></a><a class="next" href="agents.html"><small>Next</small><strong>Agents and workflows</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-tool-calling-works">How tool calling works</a></li><li><a href="#describing-a-tool-well">Describing a tool well</a></li><li><a href="#running-tools-safely">Running tools safely</a></li><li><a href="#model-context-protocol">Model Context Protocol</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

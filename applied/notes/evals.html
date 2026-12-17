@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evals | AI Engineer Course</title>
+<meta name="description" content="Measure whether your AI feature works, so changes are decisions instead of guesses.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Evals | AI Engineer Course">
+<meta property="og:description" content="Measure whether your AI feature works, so changes are decisions instead of guesses.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#quality">Evals and guardrails</a></nav>
+    <h1>Evals</h1>
+    <p class="lede">Measure whether your AI feature works, so changes are decisions instead of guesses.</p>
+    <div class="facts"><span><b>12 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="evals" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Without evals every prompt tweak or model upgrade is a gamble. With them you can ship faster and catch regressions before users do.</p></div>
+      <section><h2 id="start-from-real-failures">Start from real failures</h2><p>Collect 30 to 100 real or realistic inputs, including the awkward ones users actually send. Read the outputs yourself and write down what &#x27;good&#x27; means for this feature before you automate anything.</p></section><section><h2 id="three-kinds-of-checks">Three kinds of checks</h2><ul><li><strong>Code checks</strong>: valid JSON, required fields present, length limits, no banned phrases. Fast and exact.</li><li><strong>Reference checks</strong>: compare with a known answer, such as the right category or the right source.</li><li><strong>LLM-as-judge</strong>: a model grades against a short rubric. Check its grades against human labels before you trust it.</li></ul></section><section><h2 id="a-simple-eval-harness">A simple eval harness</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">results = []
+for case in load_cases(&quot;evals/support.jsonl&quot;):
+    output = run_feature(case[&quot;input&quot;])
+    results.append({
+        &quot;id&quot;: case[&quot;id&quot;],
+        &quot;valid_json&quot;: is_valid(output),
+        &quot;right_category&quot;: output.category == case[&quot;expected_category&quot;],
+        &quot;judge&quot;: judge(output, rubric=RUBRIC),
+    })
+report(results)  # pass rates per check, plus the failures to read</code></pre></div></section><section><h2 id="run-them-all-the-time">Run them all the time</h2><ul><li>Run the suite on every prompt, model or retrieval change, like unit tests.</li><li>Add each production failure as a new case.</li><li>Watch live signals too: thumbs up or down, edits, retries and escalations.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Relying on &#x27;it looked good on five examples&#x27;.</li><li>Trusting an LLM judge you never compared with people.</li><li>Only testing easy cases.</li><li>Reporting one average score that hides a broken category.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build an eval set of 50 cases for one feature.</li><li>Write a rubric and check an LLM judge against your own labels.</li><li>Show an eval catching a regression from a prompt change.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an eval in an LLM application?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A repeatable test that runs your feature on a set of inputs and scores the outputs with code checks, reference answers or a rubric-based judge, so you can compare versions and catch regressions.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you know an LLM judge is trustworthy?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Label a sample yourself, run the judge on the same sample and measure agreement. Tighten the rubric, use clear pass or fail criteria and recheck periodically, especially after changing the judge model.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Your new prompt raises the average score but users complain. Why?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>The average can hide regressions in important slices, the eval set may not match real traffic, or the judge may reward the wrong thing. Break results down by category and add real complaint cases.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you build an eval set when you have no users yet?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Write realistic cases yourself, ask domain experts for hard ones, generate variations with a model and review them, include edge cases, then replace and grow the set with real traffic after launch.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=evals">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="agents.html"><small>Previous</small><strong>Agents and workflows</strong></a><a class="next" href="guardrails.html"><small>Next</small><strong>Guardrails and safety</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#start-from-real-failures">Start from real failures</a></li><li><a href="#three-kinds-of-checks">Three kinds of checks</a></li><li><a href="#a-simple-eval-harness">A simple eval harness</a></li><li><a href="#run-them-all-the-time">Run them all the time</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

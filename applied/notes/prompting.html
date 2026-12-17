@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompting | AI Engineer Course</title>
+<meta name="description" content="Write prompts like clear briefs, then treat them as code you test and version.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Prompting | AI Engineer Course">
+<meta property="og:description" content="Write prompts like clear briefs, then treat them as code you test and version.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#prompting">Prompting and structured output</a></nav>
+    <h1>Prompting</h1>
+    <p class="lede">Write prompts like clear briefs, then treat them as code you test and version.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="prompting" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>The prompt is the cheapest lever you have. A clearer brief often fixes what a bigger model or more code would not.</p></div>
+      <section><h2 id="write-like-a-clear-brief">Write like a clear brief</h2><p>Imagine a smart new colleague with no context. Tell them the goal, who it&#x27;s for, what good looks like, the constraints and the format you need back.</p></section><section><h2 id="a-reliable-template">A reliable template</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-text">You are helping {audience} with {task}.
+
+Goal: {what a good result achieves}
+Rules:
+- {constraint 1}
+- {constraint 2}
+
+&lt;document&gt;
+{input}
+&lt;/document&gt;
+
+Return: {exact format}</code></pre></div>
+<p>Delimiters like XML-style tags keep instructions apart from the text the model works on, which helps both quality and safety.</p></section><section><h2 id="show-don-t-only-tell">Show, don&#x27;t only tell</h2><p>Two or three examples of input and ideal output (few-shot) teach tone and format faster than paragraphs of rules. Make the examples varied so the model doesn&#x27;t copy one pattern.</p></section><section><h2 id="give-it-room-to-think">Give it room to think</h2><p>For multi-step problems, ask the model to work through the steps before answering, or split the job into several smaller calls. Many current models have a built-in reasoning mode; use it for hard tasks and skip it for simple ones, where it only adds cost.</p></section><section><h2 id="treat-prompts-as-code">Treat prompts as code</h2><ul><li>Keep prompts in files under version control, not scattered strings.</li><li>Change one thing at a time and rerun your evals.</li><li>Log the prompt version with every response so you can trace regressions.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Vague goals like &#x27;make it better&#x27;.</li><li>Piling on rules until they contradict each other.</li><li>Tuning a prompt on two examples and shipping it.</li><li>Putting user text and instructions together with no delimiters.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Rewrite a weak prompt into a clear brief and show the difference on five inputs.</li><li>Use few-shot examples to fix a formatting problem.</li><li>Explain how you would test a prompt change before release.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What makes a good prompt?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A clear goal, relevant context, explicit constraints, examples where helpful, delimiters around inputs and an exact output format. It reads like a brief you&#x27;d give a capable new colleague.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">When would you use few-shot examples?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>When the task has a specific format, tone or judgement that&#x27;s easier to show than describe, such as labelling tickets or writing in a house style. Use a few varied examples and check that the model generalises.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you roll out a prompt change safely?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Version the prompt, run it against an eval set of real cases, compare with the current version, review regressions, then release gradually and monitor live metrics with the version logged.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why put delimiters around user input in a prompt?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>They separate instructions from data, which makes the task clearer and reduces the chance that text inside the input is followed as an instruction. It&#x27;s one layer of defence against prompt injection, not a full fix.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=prompting">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="llm-basics.html"><small>Previous</small><strong>How LLMs behave</strong></a><a class="next" href="structured-output.html"><small>Next</small><strong>Structured output</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#write-like-a-clear-brief">Write like a clear brief</a></li><li><a href="#a-reliable-template">A reliable template</a></li><li><a href="#show-don-t-only-tell">Show, don&#x27;t only tell</a></li><li><a href="#give-it-room-to-think">Give it room to think</a></li><li><a href="#treat-prompts-as-code">Treat prompts as code</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

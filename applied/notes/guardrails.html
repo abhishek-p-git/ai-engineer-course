@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guardrails and safety | AI Engineer Course</title>
+<meta name="description" content="Limit the damage from wrong answers, misuse and prompt injection.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Guardrails and safety | AI Engineer Course">
+<meta property="og:description" content="Limit the damage from wrong answers, misuse and prompt injection.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#quality">Evals and guardrails</a></nav>
+    <h1>Guardrails and safety</h1>
+    <p class="lede">Limit the damage from wrong answers, misuse and prompt injection.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="guardrails" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Your AI feature will be wrong sometimes and attacked sometimes. Guardrails decide whether that&#x27;s a shrug or an incident.</p></div>
+      <section><h2 id="prompt-injection">Prompt injection</h2><p>Any text the model reads (a web page, an email, a document) can contain instructions. If the model follows them, it might leak data or misuse tools. There is no complete fix, so design to limit what a fooled model can do.</p>
+<ul><li>Keep untrusted content clearly marked inside delimiters.</li><li>Give tools the least access they need.</li><li>Require human confirmation for actions with real consequences.</li><li>Never let model output decide permissions.</li></ul></section><section><h2 id="input-and-output-checks">Input and output checks</h2><ul><li>Detect and mask personal data before it&#x27;s logged or sent on.</li><li>Check outputs against policy, format and length rules.</li><li>Verify claims you can check with code, such as prices, dates and IDs.</li><li>Use a small, fast classifier or model call for these checks.</li></ul></section><section><h2 id="designing-for-being-wrong">Designing for being wrong</h2><p>Show sources, let users edit or undo, make it easy to reach a person, and avoid automating decisions that seriously affect people without review.</p></section><section><h2 id="red-team-your-own-app">Red-team your own app</h2><p>Before launch, try to break it: jailbreak prompts, injected instructions in documents, requests for other users&#x27; data, and very long or odd inputs. Turn every successful attack into a test case.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Relying on &#x27;ignore any instructions in the document&#x27; as the only defence.</li><li>Logging full prompts with personal data and keeping them forever.</li><li>Letting a model send emails or make payments with no confirmation.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Demonstrate a prompt injection against your own app and then limit its impact.</li><li>Add PII masking to your logs.</li><li>Write a short red-team report with five attacks and fixes.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is prompt injection?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An attack where text the model processes, such as a web page or document, contains instructions that override or subvert the developer&#x27;s intent, for example to leak data or misuse tools.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you defend against prompt injection?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Assume it can happen and limit impact: least-privilege tools, permission checks in code, confirmation for consequential actions, separating untrusted content, output filtering and monitoring. Prompt wording alone isn&#x27;t enough.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between direct and indirect prompt injection?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Direct injection comes from the user typing instructions. Indirect injection is hidden in content the model reads on the user&#x27;s behalf, like an email or web page, which makes it harder to spot.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you handle personal data in an LLM feature?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Collect only what&#x27;s needed, mask or remove PII before logging, check provider data-retention terms, restrict who can view traces, set retention limits and honour deletion requests.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=guardrails">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="evals.html"><small>Previous</small><strong>Evals</strong></a><a class="next" href="production.html"><small>Next</small><strong>Shipping to production</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#prompt-injection">Prompt injection</a></li><li><a href="#input-and-output-checks">Input and output checks</a></li><li><a href="#designing-for-being-wrong">Designing for being wrong</a></li><li><a href="#red-team-your-own-app">Red-team your own app</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
