@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#retrieval">Search and RAG</a></nav>
     <h1>Embeddings and search</h1>
     <p class="lede">Search by meaning, not just keywords, using embedding APIs and a vector store.</p>
-    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="embeddings-search" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -42,7 +42,12 @@ print(cosine(vecs[0], vecs[2]))   # low</code></pre></div></section><section><h2
 <div class="tip"><p>Store metadata such as source, date and access rights next to every vector. You&#x27;ll need it for filters and citations.</p></div></section><section><h2 id="hybrid-search-and-reranking">Hybrid search and reranking</h2><p>Keyword search (BM25) is better for exact terms like error codes, product names and IDs. Combine keyword and vector results, then use a reranker model or API to reorder the top 20 to 50 before you pick the best few.</p></section><section><h2 id="measuring-search">Measuring search</h2><p>Write 30 to 50 real questions with the document that should answer each. Measure <strong>recall@k</strong> (was the right document in the top k?) before and after every change.</p></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>Mixing vectors from two embedding models in one index.</li><li>Skipping access filters, so users find documents they shouldn&#x27;t see.</li><li>Judging search quality by trying three queries by hand.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build semantic search over 1,000 documents with metadata filters.</li><li>Show a query where hybrid search beats vector search.</li><li>Measure recall@5 on a small labelled question set.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">10 videos</span></span>
+  <span><span class="video-title">RAG Playlist</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an embedding, in practical terms?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>A vector produced by an embedding model so that texts with similar meaning are close together. You store vectors for your documents and find the nearest ones to a query&#x27;s vector.</p></div>
@@ -59,7 +64,7 @@ print(cosine(vecs[0], vecs[2]))   # low</code></pre></div></section><section><h2
       <p style="margin-top:18px"><a href="../interview.html?topic=embeddings-search">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="structured-output.html"><small>Previous</small><strong>Structured output</strong></a><a class="next" href="rag.html"><small>Next</small><strong>Retrieval-augmented generation</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-an-embedding-is">What an embedding is</a></li><li><a href="#where-to-store-vectors">Where to store vectors</a></li><li><a href="#hybrid-search-and-reranking">Hybrid search and reranking</a></li><li><a href="#measuring-search">Measuring search</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-an-embedding-is">What an embedding is</a></li><li><a href="#where-to-store-vectors">Where to store vectors</a></li><li><a href="#hybrid-search-and-reranking">Hybrid search and reranking</a></li><li><a href="#measuring-search">Measuring search</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

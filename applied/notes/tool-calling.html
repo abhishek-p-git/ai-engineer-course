@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#agents">Tools and agents</a></nav>
     <h1>Tool calling and MCP</h1>
     <p class="lede">Let a model ask your code to look things up or take actions, in a controlled way.</p>
-    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>2</b> videos</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="tool-calling" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -51,7 +51,17 @@
 <p>Treat third-party MCP servers like any dependency: check who publishes them, what they can access and what data they send out.</p></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>Vague tool descriptions, so the model picks the wrong tool.</li><li>Trusting model-chosen arguments without validation.</li><li>Giving a tool broader access than the user has.</li><li>Returning huge raw payloads that flood the context.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Add two tools to a chat app and show the full request and response loop.</li><li>Build a small MCP server that exposes one tool.</li><li>Explain where permission checks belong.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=vYelTr1uQmA" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/vYelTr1uQmA/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">MCP Servers - Next Big Thing in AI</span>
+  <span class="video-meta"><span>Piyush Garg</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=56BXHCkngss" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/56BXHCkngss/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">All You Need To Know About Google Agent2Agent Protocol- A2A Vs MCP</span>
+  <span class="video-meta"><span>Krish Naik</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How does tool calling work?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>You give the model tool definitions with names, descriptions and argument schemas. It returns a structured request to call one; your application validates and runs it, then sends the result back so the model can continue.</p></div>
@@ -68,7 +78,7 @@
       <p style="margin-top:18px"><a href="../interview.html?topic=tool-calling">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="rag.html"><small>Previous</small><strong>Retrieval-augmented generation</strong></a><a class="next" href="agents.html"><small>Next</small><strong>Agents and workflows</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-tool-calling-works">How tool calling works</a></li><li><a href="#describing-a-tool-well">Describing a tool well</a></li><li><a href="#running-tools-safely">Running tools safely</a></li><li><a href="#model-context-protocol">Model Context Protocol</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-tool-calling-works">How tool calling works</a></li><li><a href="#describing-a-tool-well">Describing a tool well</a></li><li><a href="#running-tools-safely">Running tools safely</a></li><li><a href="#model-context-protocol">Model Context Protocol</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

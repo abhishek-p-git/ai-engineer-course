@@ -43,7 +43,7 @@ TOPICS_B = [
             "Build a small MCP server that exposes one tool.",
             "Explain where permission checks belong.",
         ],
-        videos=[],
+        videos=["mcp-piyush", "a2a-mcp-krish"],
         questions=[
             ("How does tool calling work?", "You give the model tool definitions with names, descriptions and argument schemas. It returns a structured request to call one; your application validates and runs it, then sends the result back so the model can continue.", "Easy"),
             ("What is the Model Context Protocol?", "An open protocol that standardises how AI applications connect to external tools and data. Servers expose tools, resources and prompts; clients in AI apps discover and call them, so one integration works across many apps.", "Medium"),
@@ -92,7 +92,7 @@ TOPICS_B = [
             "Add a step limit, a spend limit and an approval step to an agent.",
             "Replay a failed agent run from its trace.",
         ],
-        videos=[],
+        videos=["langgraph-campusx", "adk-mayank", "a2a-mcp-krish"],
         questions=[
             ("What is the difference between a workflow and an agent?", "In a workflow, your code fixes the sequence of model and tool calls. In an agent, the model chooses the next action in a loop until it decides it's done. Workflows are more predictable; agents handle open-ended tasks.", "Easy"),
             ("When would you choose an agent over a workflow?", "When the steps can't be known in advance and vary a lot between requests, and the value justifies extra cost, latency and risk. Otherwise a workflow is simpler to test and run.", "Medium"),
@@ -238,7 +238,7 @@ TOPICS_B = [
             "Show a trace for one request with tokens, latency and tool calls.",
             "Cut the cost of a feature by 30% without lowering eval scores.",
         ],
-        videos=[],
+        videos=["bedrock-krish"],
         questions=[
             ("How do you reduce latency in an LLM feature?", "Stream output, parallelise independent calls, shorten prompts, use smaller models for easy steps, cache repeated work, use provider prompt caching for fixed prefixes, and choose regions close to users.", "Medium"),
             ("How do you control LLM costs in production?", "Track tokens per feature and user, cache, route easy requests to cheaper models, trim context, batch offline work, set budgets and alerts, and evaluate cheaper options against quality.", "Medium"),

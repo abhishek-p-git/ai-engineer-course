@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#retrieval">Search and RAG</a></nav>
     <h1>Retrieval-augmented generation</h1>
     <p class="lede">Answer from your own documents with citations, and say &#x27;I don&#x27;t know&#x27; when they don&#x27;t cover it.</p>
-    <div class="facts"><span><b>18 hours</b> of study</span><span><b>6</b> interview questions</span>
+    <div class="facts"><span><b>18 hours</b> of study</span><span><b>1</b> video</span><span><b>6</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="rag" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -47,7 +47,12 @@
 <div class="tip"><p>Most RAG failures are retrieval failures. Check whether the right passage was retrieved before you change the prompt.</p></div></section><section><h2 id="evaluating-rag">Evaluating RAG</h2><p>Score the halves separately. Retrieval: was the right passage in the top k? Generation: is the answer faithful to the sources, does it answer the question, and are the citations correct?</p></section><section><h2 id="when-the-basics-aren-t-enough">When the basics aren&#x27;t enough</h2><ul><li>Very long documents: summarise sections or use a model with a larger context for the final step.</li><li>Questions that need several lookups: let an agent search more than once.</li><li>Tables and structured data: query a database with generated SQL instead of embedding rows.</li></ul></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>Huge chunks that bury the answer, or tiny ones that lose context.</li><li>No &#x27;I don&#x27;t know&#x27; path, so the model guesses.</li><li>Evaluating only the final answer, which hides retrieval problems.</li><li>Forgetting to re-index when documents change.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build a RAG app over a real document set with citations.</li><li>Measure retrieval recall and answer faithfulness on 30 questions.</li><li>Explain three fixes for a RAG app that gives wrong answers.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">10 videos</span></span>
+  <span><span class="video-title">RAG Playlist</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain RAG and why teams use it.</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>Retrieval-augmented generation finds relevant passages from your own data and gives them to the model to answer from. It adds private and current knowledge without training, reduces hallucination and lets answers cite sources.</p></div>
@@ -64,7 +69,7 @@
       <p style="margin-top:18px"><a href="../interview.html?topic=rag">All 6 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="embeddings-search.html"><small>Previous</small><strong>Embeddings and search</strong></a><a class="next" href="tool-calling.html"><small>Next</small><strong>Tool calling and MCP</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#a-minimal-version">A minimal version</a></li><li><a href="#making-retrieval-good">Making retrieval good</a></li><li><a href="#evaluating-rag">Evaluating RAG</a></li><li><a href="#when-the-basics-aren-t-enough">When the basics aren&#x27;t enough</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#a-minimal-version">A minimal version</a></li><li><a href="#making-retrieval-good">Making retrieval good</a></li><li><a href="#evaluating-rag">Evaluating RAG</a></li><li><a href="#when-the-basics-aren-t-enough">When the basics aren&#x27;t enough</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

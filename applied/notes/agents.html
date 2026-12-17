@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#agents">Tools and agents</a></nav>
     <h1>Agents and workflows</h1>
     <p class="lede">Chain model calls and tools into workflows, and use open-ended agents only where they pay off.</p>
-    <div class="facts"><span><b>14 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>14 hours</b> of study</span><span><b>3</b> videos</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="agents" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -48,7 +48,22 @@ return &quot;Stopped: step limit reached&quot;</code></pre></div>
 <p>An agent decides its own next step. Use it when you can&#x27;t predict the path in advance, such as research across several sources or fixing code until tests pass.</p></section><section><h2 id="keeping-agents-under-control">Keeping agents under control</h2><ul><li>Cap steps, time and spend per run.</li><li>Log every step so you can replay what happened.</li><li>Pause for human approval before risky actions.</li><li>Give the agent only the tools this task needs.</li></ul></section><section><h2 id="memory">Memory</h2><p>Agents forget everything between runs unless you store it. Keep short-term state in the conversation, summarise long histories, and save durable facts in a database you can inspect and delete.</p></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>Building an agent where a three-step workflow would do.</li><li>No step limit, so one confused run loops and costs a fortune.</li><li>No trace of what the agent did and why.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build the same feature as a workflow and as an agent, and compare cost and reliability.</li><li>Add a step limit, a spend limit and an approval step to an agent.</li><li>Replay a failed agent run from its trace.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">28 videos</span></span>
+  <span><span class="video-title">Agentic AI using LangGraph</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=OZKrZXH79nk" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/OZKrZXH79nk/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Google ADK Crash Course: Build AI Agents Step-by-Step (From Scratch)</span>
+  <span class="video-meta"><span>Mayank Aggarwal</span><span class="tag">Crash course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=56BXHCkngss" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/56BXHCkngss/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">All You Need To Know About Google Agent2Agent Protocol- A2A Vs MCP</span>
+  <span class="video-meta"><span>Krish Naik</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between a workflow and an agent?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>In a workflow, your code fixes the sequence of model and tool calls. In an agent, the model chooses the next action in a loop until it decides it&#x27;s done. Workflows are more predictable; agents handle open-ended tasks.</p></div>
@@ -65,7 +80,7 @@ return &quot;Stopped: step limit reached&quot;</code></pre></div>
       <p style="margin-top:18px"><a href="../interview.html?topic=agents">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="tool-calling.html"><small>Previous</small><strong>Tool calling and MCP</strong></a><a class="next" href="evals.html"><small>Next</small><strong>Evals</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#workflows-first">Workflows first</a></li><li><a href="#the-agent-loop">The agent loop</a></li><li><a href="#keeping-agents-under-control">Keeping agents under control</a></li><li><a href="#memory">Memory</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#workflows-first">Workflows first</a></li><li><a href="#the-agent-loop">The agent loop</a></li><li><a href="#keeping-agents-under-control">Keeping agents under control</a></li><li><a href="#memory">Memory</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

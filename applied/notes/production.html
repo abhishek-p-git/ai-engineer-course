@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#ship">Shipping to production</a></nav>
     <h1>Shipping to production</h1>
     <p class="lede">Make AI features fast, affordable, observable and safe to run every day.</p>
-    <div class="facts"><span><b>20 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>20 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="production" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -44,7 +44,12 @@ CMD [&quot;uv&quot;, &quot;run&quot;, &quot;uvicorn&quot;, &quot;my_app.main:app
 <p>Package the service in a container and deploy it to a managed platform. Keep keys in the platform&#x27;s secrets store, and use separate keys per environment.</p></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>No per-feature cost tracking until the bill arrives.</li><li>One provider and no fallback.</li><li>Logs that can&#x27;t connect a user complaint to the exact prompt and output.</li><li>Sending sensitive data to a provider without checking its terms.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Deploy an AI service in a container with secrets handled properly.</li><li>Show a trace for one request with tokens, latency and tool calls.</li><li>Cut the cost of a feature by 30% without lowering eval scores.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=2maPaQutcWs" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/2maPaQutcWs/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Generative AI In AWS-AWS Bedrock Crash Course</span>
+  <span class="video-meta"><span>Krish Naik</span><span class="tag">Crash course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you reduce latency in an LLM feature?</span><span class="lvl">Medium</span></summary>
   <div class="a"><p>Stream output, parallelise independent calls, shorten prompts, use smaller models for easy steps, cache repeated work, use provider prompt caching for fixed prefixes, and choose regions close to users.</p></div>
@@ -61,7 +66,7 @@ CMD [&quot;uv&quot;, &quot;run&quot;, &quot;uvicorn&quot;, &quot;my_app.main:app
       <p style="margin-top:18px"><a href="../interview.html?topic=production">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="guardrails.html"><small>Previous</small><strong>Guardrails and safety</strong></a><a class="next" href="ai-product.html"><small>Next</small><strong>Designing AI products</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#latency">Latency</a></li><li><a href="#cost">Cost</a></li><li><a href="#reliability">Reliability</a></li><li><a href="#observability">Observability</a></li><li><a href="#deploying">Deploying</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#latency">Latency</a></li><li><a href="#cost">Cost</a></li><li><a href="#reliability">Reliability</a></li><li><a href="#observability">Observability</a></li><li><a href="#deploying">Deploying</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

@@ -16,7 +16,7 @@ Building products on top of language models, with no model training and no heavy
 - **Notes**: 14 topics, from Python for AI apps and web APIs to MCP, agents, evals, guardrails, LLMOps and AI system design.
 - **Interview questions**: 71 questions with model answers.
 - **Company-wise prep**: 8 guides (Google, Microsoft, Amazon and AWS, AI labs, enterprise SaaS, Indian product companies, IT services, AI startups).
-- **Videos**: not added yet. The page shows a placeholder until the list is chosen.
+- **Videos**: 8 picks chosen by the site owner, including 3 full playlists (LangChain, RAG and LangGraph from CampusX), plus FastAPI, MCP, A2A, Google ADK and AWS Bedrock videos.
 
 ### AI/ML engineer (`ml/`)
 
@@ -49,7 +49,7 @@ python3 tools/build.py
 In either track folder:
 
 - Topic notes: `topics_a.py` and `topics_b.py`
-- Videos: `videos.py` (use the YouTube video id), then reference the key from a topic's `videos` list
+- Videos: `videos.py` (`id` for a video, or `list` and `count` for a playlist), then reference the key from a topic's `videos` list
 - Interview questions: the `questions` list of a topic
 - Roadmap: `roadmap.py`
 - Company guides: `companies.py`
@@ -60,5 +60,4 @@ Commit the generated HTML along with your content changes, since GitHub Pages se
 
 ## Roadmap for the site
 
-- Videos for the applied AI track.
 - AI interviewer: a mock interview you answer out loud, with feedback.

@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#prompting">Prompting and structured output</a></nav>
     <h1>Prompting</h1>
     <p class="lede">Write prompts like clear briefs, then treat them as code you test and version.</p>
-    <div class="facts"><span><b>10 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="prompting" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -50,7 +50,12 @@ Return: {exact format}</code></pre></div>
 <p>Delimiters like XML-style tags keep instructions apart from the text the model works on, which helps both quality and safety.</p></section><section><h2 id="show-don-t-only-tell">Show, don&#x27;t only tell</h2><p>Two or three examples of input and ideal output (few-shot) teach tone and format faster than paragraphs of rules. Make the examples varied so the model doesn&#x27;t copy one pattern.</p></section><section><h2 id="give-it-room-to-think">Give it room to think</h2><p>For multi-step problems, ask the model to work through the steps before answering, or split the job into several smaller calls. Many current models have a built-in reasoning mode; use it for hard tasks and skip it for simple ones, where it only adds cost.</p></section><section><h2 id="treat-prompts-as-code">Treat prompts as code</h2><ul><li>Keep prompts in files under version control, not scattered strings.</li><li>Change one thing at a time and rerun your evals.</li><li>Log the prompt version with every response so you can trace regressions.</li></ul></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>Vague goals like &#x27;make it better&#x27;.</li><li>Piling on rules until they contradict each other.</li><li>Tuning a prompt on two examples and shipping it.</li><li>Putting user text and instructions together with no delimiters.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Rewrite a weak prompt into a clear brief and show the difference on five inputs.</li><li>Use few-shot examples to fix a formatting problem.</li><li>Explain how you would test a prompt change before release.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">21 videos</span></span>
+  <span><span class="video-title">Generative AI using LangChain</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What makes a good prompt?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>A clear goal, relevant context, explicit constraints, examples where helpful, delimiters around inputs and an exact output format. It reads like a brief you&#x27;d give a capable new colleague.</p></div>
@@ -67,7 +72,7 @@ Return: {exact format}</code></pre></div>
       <p style="margin-top:18px"><a href="../interview.html?topic=prompting">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="llm-basics.html"><small>Previous</small><strong>How LLMs behave</strong></a><a class="next" href="structured-output.html"><small>Next</small><strong>Structured output</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#write-like-a-clear-brief">Write like a clear brief</a></li><li><a href="#a-reliable-template">A reliable template</a></li><li><a href="#show-don-t-only-tell">Show, don&#x27;t only tell</a></li><li><a href="#give-it-room-to-think">Give it room to think</a></li><li><a href="#treat-prompts-as-code">Treat prompts as code</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#write-like-a-clear-brief">Write like a clear brief</a></li><li><a href="#a-reliable-template">A reliable template</a></li><li><a href="#show-don-t-only-tell">Show, don&#x27;t only tell</a></li><li><a href="#give-it-room-to-think">Give it room to think</a></li><li><a href="#treat-prompts-as-code">Treat prompts as code</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

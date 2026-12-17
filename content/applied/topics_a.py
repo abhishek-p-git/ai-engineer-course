@@ -103,7 +103,7 @@ TOPICS_A = [
             "Write a client with timeouts and exponential backoff.",
             "Build and document a FastAPI endpoint with a validated body.",
         ],
-        videos=[],
+        videos=["fastapi-cac"],
         questions=[
             ("Which errors should you retry when calling a model API?", "Rate limits (429) and transient server errors (500, 502, 503, 504), and network timeouts, with exponential backoff and jitter. Not 400-level errors like a bad request or failed auth, which will fail again.", "Easy"),
             ("What does idempotent mean, and why does it matter with retries?", "An idempotent operation has the same effect whether it runs once or many times. If a retry might repeat an action like sending an email or charging a card, use an idempotency key so the repeat is ignored.", "Medium"),
@@ -201,7 +201,7 @@ TOPICS_A = [
             "Use few-shot examples to fix a formatting problem.",
             "Explain how you would test a prompt change before release.",
         ],
-        videos=[],
+        videos=["langchain-campusx"],
         questions=[
             ("What makes a good prompt?", "A clear goal, relevant context, explicit constraints, examples where helpful, delimiters around inputs and an exact output format. It reads like a brief you'd give a capable new colleague.", "Easy"),
             ("When would you use few-shot examples?", "When the task has a specific format, tone or judgement that's easier to show than describe, such as labelling tickets or writing in a house style. Use a few varied examples and check that the model generalises.", "Easy"),
@@ -252,7 +252,7 @@ TOPICS_A = [
             "Handle a validation failure with one repair attempt and a fallback.",
             "Explain why an 'unknown' option reduces hallucinated values.",
         ],
-        videos=[],
+        videos=["langchain-campusx"],
         questions=[
             ("How do you get reliable JSON from an LLM?", "Use the provider's structured output or JSON schema feature where available, give a clear schema with enums and nullable fields, validate every reply, retry once with the error, and have a fallback.", "Easy"),
             ("Why include an 'unknown' or null option in an extraction schema?", "Without it the model may fill every field even when the document doesn't say, inventing values. A permitted 'unknown' lets it be honest, and you can route those cases for review.", "Medium"),
@@ -295,7 +295,7 @@ TOPICS_A = [
             "Show a query where hybrid search beats vector search.",
             "Measure recall@5 on a small labelled question set.",
         ],
-        videos=[],
+        videos=["rag-campusx"],
         questions=[
             ("What is an embedding, in practical terms?", "A vector produced by an embedding model so that texts with similar meaning are close together. You store vectors for your documents and find the nearest ones to a query's vector.", "Easy"),
             ("pgvector or a dedicated vector database?", "pgvector is simplest when you already use Postgres and have moderate scale, since data, metadata and vectors live together with transactions. A dedicated service helps with very large indexes, high query rates or when you want it fully managed.", "Medium"),
@@ -352,7 +352,7 @@ TOPICS_A = [
             "Measure retrieval recall and answer faithfulness on 30 questions.",
             "Explain three fixes for a RAG app that gives wrong answers.",
         ],
-        videos=[],
+        videos=["rag-campusx"],
         questions=[
             ("Explain RAG and why teams use it.", "Retrieval-augmented generation finds relevant passages from your own data and gives them to the model to answer from. It adds private and current knowledge without training, reduces hallucination and lets answers cite sources.", "Easy"),
             ("How do you choose a chunk size?", "Start with chunks around a few hundred tokens split on natural boundaries with slight overlap, then tune by measuring recall on real questions. Too large dilutes relevance; too small loses context.", "Medium"),

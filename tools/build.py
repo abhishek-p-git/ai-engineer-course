@@ -108,16 +108,22 @@ ICON_SEARCH = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7"
 BRAND_MARK = '<svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 
+ICON_LIST = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg>'
+
+
 def video_row(v):
-    url = f"https://www.youtube.com/watch?v={v['id']}"
-    thumb = f"https://i.ytimg.com/vi/{v['id']}/mqdefault.jpg"
+    if "list" in v:
+        url = f"https://www.youtube.com/playlist?list={v['list']}"
+        thumb = f'<span class="thumb thumb-list"><span class="list-icon">{ICON_LIST}</span><span class="list-count">{v["count"]} videos</span></span>'
+    else:
+        url = f"https://www.youtube.com/watch?v={v['id']}"
+        thumb = f'<span class="thumb"><img src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play">{ICON_PLAY}</span></span>'
     return f'''<li><a class="video" href="{url}" target="_blank" rel="noopener">
-  <span class="thumb"><img src="{thumb}" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play">{ICON_PLAY}</span></span>
+  {thumb}
   <span><span class="video-title">{esc(v["title"])}</span>
   <span class="video-meta"><span>{esc(v["channel"])}</span><span class="tag">{esc(v["kind"])}</span></span>
   <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
 </a></li>'''
-
 
 
 def render_blocks(blocks):
@@ -326,7 +332,8 @@ def track_home(T):
   <div class="meta"><span>{s["weeks"]} weeks</span><span data-stage-count>{len(s["modules"])} modules</span></div>
   <p>{esc(s["goal"])}</p>
 </li>''')
-    vid_sub = f"{len(T.VIDEOS)} hand-picked lectures and walkthroughs" if T.VIDEOS else "Being chosen now. They will appear here soon"
+    nlists = sum(1 for v in T.VIDEOS.values() if "list" in v)
+    vid_sub = (f"{len(T.VIDEOS)} picks, including {nlists} full playlists" if nlists else f"{len(T.VIDEOS)} hand-picked lectures and walkthroughs") if T.VIDEOS else "Being chosen now. They will appear here soon"
     sections = [
         ("roadmap.html", "Roadmap", f"{len(T.STAGES)} stages, {len(T.modules)} modules, a project in each stage"),
         ("topics.html", "Notes", f"{len(T.TOPICS)} topics, written to be read in one sitting"),
@@ -522,6 +529,13 @@ def companies(T):
           description=f"{T.name} interview preparation by company: focus areas and representative practice questions."))
 
 
+def video_lede(T):
+    nlists = sum(1 for v in T.VIDEOS.values() if "list" in v)
+    if nlists:
+        return f"{len(T.VIDEOS)} free videos and playlists, grouped by stage, {nlists} of them full playlists you can work through in order. Every link was checked by hand. They open on YouTube."
+    return f"{len(T.VIDEOS)} free lectures and build-alongs, grouped by stage. Every link was checked by hand. Videos open on YouTube."
+
+
 def videos(T):
     if not T.VIDEOS:
         body = f'''<div class="wrap page-head">
@@ -549,7 +563,7 @@ def videos(T):
         groups.append(f'<section class="qa-group" data-vgroup="{s["key"]}" id="v-{s["key"]}"><h2>{esc(s["name"])}</h2><ul class="videos">{"".join(video_row(T.VIDEOS[k]) for k in keys)}</ul></section>')
     body = f'''<div class="wrap page-head">
   <h1 class="page-enter">Videos</h1>
-  <p class="lede page-enter-2">{len(T.VIDEOS)} free lectures and build-alongs, grouped by stage. Every link was checked by hand. Videos open on YouTube.</p>
+  <p class="lede page-enter-2">{video_lede(T)}</p>
 </div>
 <div class="wrap page-enter-3" style="padding-bottom:96px">
   <div class="chips" role="group" aria-label="Stage">{chips}</div>

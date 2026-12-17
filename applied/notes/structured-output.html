@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#prompting">Prompting and structured output</a></nav>
     <h1>Structured output</h1>
     <p class="lede">Get JSON your code can trust, for extraction, classification and form-filling.</p>
-    <div class="facts"><span><b>8 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>8 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="structured-output" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -47,7 +47,12 @@ class Triage(BaseModel):
 result = Triage.model_validate_json(llm_json_reply)</code></pre></div></section><section><h2 id="design-schemas-the-model-can-fill">Design schemas the model can fill</h2><ul><li>Use enums for categories instead of free text.</li><li>Allow <code>null</code> or an &#x27;unknown&#x27; option so the model isn&#x27;t forced to invent a value.</li><li>Keep nesting shallow and field names self-explanatory.</li><li>Put a short reasoning field before the decision if you want the model to think first.</li></ul></section><section><h2 id="when-parsing-fails">When parsing fails</h2><ol><li>Validate the reply.</li><li>If it fails, send the error back once and ask for a corrected version.</li><li>If it still fails, fall back: a default, a human queue or a clear error.</li></ol></section><section><h2 id="common-uses">Common uses</h2><ul><li>Extracting fields from invoices, resumes or emails.</li><li>Classifying and routing support tickets.</li><li>Turning a request into parameters for a search or an API call.</li></ul></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>Parsing model output with regular expressions.</li><li>Forcing a value when the source doesn&#x27;t contain it, which invites invention.</li><li>Trusting schema-constrained output without checking the values make sense.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Extract structured data from 20 real documents and measure field accuracy.</li><li>Handle a validation failure with one repair attempt and a fallback.</li><li>Explain why an &#x27;unknown&#x27; option reduces hallucinated values.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">21 videos</span></span>
+  <span><span class="video-title">Generative AI using LangChain</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you get reliable JSON from an LLM?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>Use the provider&#x27;s structured output or JSON schema feature where available, give a clear schema with enums and nullable fields, validate every reply, retry once with the error, and have a fallback.</p></div>
@@ -64,7 +69,7 @@ result = Triage.model_validate_json(llm_json_reply)</code></pre></div></section>
       <p style="margin-top:18px"><a href="../interview.html?topic=structured-output">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="prompting.html"><small>Previous</small><strong>Prompting</strong></a><a class="next" href="embeddings-search.html"><small>Next</small><strong>Embeddings and search</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#ask-for-a-schema-not-a-vibe">Ask for a schema, not a vibe</a></li><li><a href="#design-schemas-the-model-can-fill">Design schemas the model can fill</a></li><li><a href="#when-parsing-fails">When parsing fails</a></li><li><a href="#common-uses">Common uses</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#ask-for-a-schema-not-a-vibe">Ask for a schema, not a vibe</a></li><li><a href="#design-schemas-the-model-can-fill">Design schemas the model can fill</a></li><li><a href="#when-parsing-fails">When parsing fails</a></li><li><a href="#common-uses">Common uses</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>

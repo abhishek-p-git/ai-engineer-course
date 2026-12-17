@@ -29,7 +29,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#builder">Software foundations</a></nav>
     <h1>Web APIs and backends</h1>
     <p class="lede">How to call APIs reliably and build the small backend that holds your AI feature.</p>
-    <div class="facts"><span><b>14 hours</b> of study</span><span><b>5</b> interview questions</span>
+    <div class="facts"><span><b>14 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
     <button class="btn btn-outline mark-btn" type="button" data-mark="web-apis" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
   </header>
   <div class="note-layout">
@@ -63,7 +63,12 @@ async def ask(q: Question):
 <p>FastAPI validates the request body from the type hints and generates interactive docs at <code>/docs</code>, which makes it a common choice for AI services.</p></section><section><h2 id="streaming">Streaming</h2><p>Users wait less when they see words appear. Model APIs can stream tokens; your backend passes them on, usually with Server-Sent Events, and the browser renders them as they arrive.</p></section>
       <section><h2 id="mistakes">Common mistakes</h2><ul><li>No timeout, so one stuck call holds a worker forever.</li><li>Retrying instantly in a tight loop and making a rate limit worse.</li><li>Returning raw provider errors, including request details, to users.</li><li>Letting the browser call the model provider directly with your secret key.</li></ul></section>
       <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Explain what 401, 403, 404, 429 and 503 mean.</li><li>Write a client with timeouts and exponential backoff.</li><li>Build and document a FastAPI endpoint with a validated body.</li></ul></section>
-      
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=foGklduxhM0" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/foGklduxhM0/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">FastAPI crash course in Hindi</span>
+  <span class="video-meta"><span>Chai aur Code</span><span class="tag">Crash course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
       <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Which errors should you retry when calling a model API?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>Rate limits (429) and transient server errors (500, 502, 503, 504), and network timeouts, with exponential backoff and jitter. Not 400-level errors like a bad request or failed auth, which will fail again.</p></div>
@@ -80,7 +85,7 @@ async def ask(q: Question):
       <p style="margin-top:18px"><a href="../interview.html?topic=web-apis">All 5 questions on this topic</a></p></section>
       <nav class="pager" aria-label="Next and previous topics"><a href="python-apps.html"><small>Previous</small><strong>Python for AI apps</strong></a><a class="next" href="llm-basics.html"><small>Next</small><strong>How LLMs behave</strong></a></nav>
     </article>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#http-in-five-minutes">HTTP in five minutes</a></li><li><a href="#calling-apis-reliably">Calling APIs reliably</a></li><li><a href="#a-small-backend-with-fastapi">A small backend with FastAPI</a></li><li><a href="#streaming">Streaming</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#http-in-five-minutes">HTTP in five minutes</a></li><li><a href="#calling-apis-reliably">Calling APIs reliably</a></li><li><a href="#a-small-backend-with-fastapi">A small backend with FastAPI</a></li><li><a href="#streaming">Streaming</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
   </div>
 </div>
 </main>
