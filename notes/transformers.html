@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformers and attention | AI Engineer Course</title>
+<meta name="description" content="The architecture behind every modern language model, explained one block at a time.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Transformers and attention | AI Engineer Course">
+<meta property="og:description" content="The architecture behind every modern language model, explained one block at a time.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#llm">Transformers and LLMs</a></nav>
+    <h1>Transformers and attention</h1>
+    <p class="lede">The architecture behind every modern language model, explained one block at a time.</p>
+    <div class="facts"><span><b>16 hours</b> of study</span><span><b>4</b> videos</span><span><b>6</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="transformers" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>If you can draw a transformer block and explain attention, you can reason about context limits, costs and most model behaviour you will meet.</p></div>
+      <section><h2 id="tokens-and-embeddings">Tokens and embeddings</h2><p>Text is split into tokens, usually sub-word pieces from byte-pair encoding. Each token id maps to a learned embedding vector. Position information is added so the model knows word order.</p></section><section><h2 id="self-attention">Self-attention</h2><p>Each token makes a query, a key and a value. A token&#x27;s query is compared with every key to decide how much to read from each value. The result mixes in context from the whole sequence.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">import torch, math
+
+def attention(q, k, v, mask=None):
+    scores = q @ k.transpose(-2, -1) / math.sqrt(q.size(-1))
+    if mask is not None:
+        scores = scores.masked_fill(mask == 0, float(&quot;-inf&quot;))
+    weights = scores.softmax(dim=-1)
+    return weights @ v</code></pre></div>
+<div class="tip"><p>Dividing by the square root of the key size keeps the scores from growing with dimension, which would push softmax into saturated, tiny-gradient regions.</p></div></section><section><h2 id="the-transformer-block">The transformer block</h2><ul><li>Multi-head attention runs several attentions in parallel, each free to focus on different patterns.</li><li>A feed-forward network then processes each position independently.</li><li>Residual connections and LayerNorm wrap both parts.</li><li>Decoder-only models (GPT-style) use a causal mask so tokens only see the past.</li></ul></section><section><h2 id="why-it-scales">Why it scales</h2><p>Attention connects any two positions in one step and runs in parallel on GPUs. The cost is quadratic in sequence length, which is why long contexts are expensive and why tricks like KV caching and efficient attention kernels matter.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Thinking a model reads words; it reads tokens, which explains odd spelling and counting errors.</li><li>Forgetting the causal mask when building a decoder.</li><li>Assuming a bigger context window is free.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Draw a decoder block from memory and label each part.</li><li>Implement scaled dot-product attention.</li><li>Explain why attention cost grows quadratically.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/wjZofJX0v4M/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Transformers, the tech behind LLMs | Deep Learning Chapter 5</span>
+  <span class="video-meta"><span>3Blue1Brown</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/eMlx5fFNoYc/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Attention in transformers, step-by-step | Deep Learning Chapter 6</span>
+  <span class="video-meta"><span>3Blue1Brown</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/kCc8FmEb1nY/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Let&#x27;s build GPT: from scratch, in code, spelled out.</span>
+  <span class="video-meta"><span>Andrej Karpathy</span><span class="tag">Build along</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/zduSFxRajkE/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Let&#x27;s build the GPT Tokenizer</span>
+  <span class="video-meta"><span>Andrej Karpathy</span><span class="tag">Build along</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain self-attention in simple terms.</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Every token asks a question (query), advertises what it contains (key) and offers information (value). Comparing queries to keys gives weights, and each token&#x27;s new representation is the weighted mix of values from the tokens it found relevant.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why scale attention scores by the square root of d_k?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Dot products grow with vector size, so unscaled scores become large and softmax saturates, giving near one-hot weights and vanishing gradients. Scaling keeps the variance stable.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the purpose of multi-head attention?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Several smaller attention heads can each learn different relationships, such as syntax, coreference or position, and their outputs are combined. It is more expressive than one large head at similar cost.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Encoder-only vs decoder-only vs encoder-decoder?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Encoder-only models like BERT see the whole input and suit classification and embeddings. Decoder-only models like GPT generate left to right with a causal mask. Encoder-decoder models like T5 encode an input and decode an output, suiting translation and summarisation.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=transformers">All 6 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="deep-learning.html"><small>Previous</small><strong>Deep learning</strong></a><a class="next" href="llms.html"><small>Next</small><strong>Large language models</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tokens-and-embeddings">Tokens and embeddings</a></li><li><a href="#self-attention">Self-attention</a></li><li><a href="#the-transformer-block">The transformer block</a></li><li><a href="#why-it-scales">Why it scales</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = { modules: ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"] };</script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

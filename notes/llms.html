@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Large language models | AI Engineer Course</title>
+<meta name="description" content="How LLMs are trained, how they generate text, and what that means for the products you build.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Large language models | AI Engineer Course">
+<meta property="og:description" content="How LLMs are trained, how they generate text, and what that means for the products you build.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#llm">Transformers and LLMs</a></nav>
+    <h1>Large language models</h1>
+    <p class="lede">How LLMs are trained, how they generate text, and what that means for the products you build.</p>
+    <div class="facts"><span><b>14 hours</b> of study</span><span><b>4</b> videos</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="llms" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Choosing a model, setting sampling parameters and predicting cost and failure modes all depend on knowing how these models were made.</p></div>
+      <section><h2 id="how-an-llm-is-made">How an LLM is made</h2><ol><li><strong>Pre-training</strong>: predict the next token over a huge text corpus. This builds knowledge and fluency.</li><li><strong>Supervised fine-tuning</strong>: train on example conversations to follow instructions.</li><li><strong>Preference tuning</strong>: RLHF or similar methods push the model towards answers people prefer and away from harmful ones.</li></ol></section><section><h2 id="how-generation-works">How generation works</h2><p>The model outputs a probability for every token in its vocabulary. A sampler picks one, appends it, and repeats.</p>
+<ul><li><strong>Temperature</strong> sharpens or flattens the distribution. Low for facts and code, higher for ideas.</li><li><strong>Top-p</strong> samples only from the smallest set of tokens whose probability adds up to p.</li><li><strong>Max tokens</strong> caps the output length and your cost.</li><li><strong>Stop sequences</strong> end generation at a marker.</li></ul></section><section><h2 id="context-cost-and-latency">Context, cost and latency</h2><p>Everything the model sees counts towards the context window: system prompt, history, retrieved documents and output. Pricing is per token, input and output priced separately. Time to first token and tokens per second shape how fast your product feels.</p>
+<div class="tip"><p>Put stable instructions first and changing content last so providers&#x27; prompt caching can reuse the shared prefix.</p></div></section><section><h2 id="known-failure-modes">Known failure modes</h2><ul><li>Hallucination: fluent but false statements, especially about niche facts.</li><li>Knowledge cut-off: no awareness of recent events without retrieval.</li><li>Sensitivity to phrasing and to the order of examples.</li><li>Weakness at exact counting and character-level tasks because of tokenisation.</li></ul></section><section><h2 id="choosing-a-model">Choosing a model</h2><p>Weigh quality on your own task, latency, cost, context length, data and privacy needs, and whether you need open weights for self-hosting. Start with a strong hosted model to prove value, then optimise.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Using a high temperature for extraction or code tasks.</li><li>Ignoring output tokens when estimating cost.</li><li>Choosing a model from leaderboards instead of your own eval set.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Explain pre-training vs instruction tuning vs RLHF.</li><li>Estimate the monthly cost of a feature from token counts.</li><li>Pick sampling settings for three different tasks and justify them.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/zjkBMFhNj_g/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">[1hr Talk] Intro to Large Language Models</span>
+  <span class="video-meta"><span>Andrej Karpathy</span><span class="tag">Talk</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/7xTGNNLPyMI/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Deep Dive into LLMs like ChatGPT</span>
+  <span class="video-meta"><span>Andrej Karpathy</span><span class="tag">Lecture</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=bZQun8Y4L2A" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/bZQun8Y4L2A/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">State of GPT | BRK216HFS</span>
+  <span class="video-meta"><span>Microsoft Developer</span><span class="tag">Talk</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=l8pRSuU81PU" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/l8pRSuU81PU/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Let&#x27;s reproduce GPT-2 (124M)</span>
+  <span class="video-meta"><span>Andrej Karpathy</span><span class="tag">Build along</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is RLHF and why is it used?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Reinforcement learning from human feedback trains a reward model on human preference comparisons, then optimises the language model to score well on it. It makes outputs more helpful and safer than next-token training alone.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How does temperature affect output?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>It divides the logits before softmax. Below 1 the distribution sharpens and output becomes more deterministic; above 1 it flattens and output becomes more varied and more error-prone.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why do LLMs hallucinate?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>They are trained to produce likely text, not verified truth. When knowledge is missing or weak, the most fluent continuation can still be wrong. Retrieval, citations, constrained output and evals reduce it.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What determines inference cost for an LLM feature?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Input and output token counts multiplied by per-token prices, the number of calls per user action, retries, and model size. Caching, shorter prompts, smaller models for easy steps and batching all cut it.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=llms">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="transformers.html"><small>Previous</small><strong>Transformers and attention</strong></a><a class="next" href="prompting.html"><small>Next</small><strong>Prompt engineering</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-an-llm-is-made">How an LLM is made</a></li><li><a href="#how-generation-works">How generation works</a></li><li><a href="#context-cost-and-latency">Context, cost and latency</a></li><li><a href="#known-failure-modes">Known failure modes</a></li><li><a href="#choosing-a-model">Choosing a model</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = { modules: ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"] };</script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt engineering | AI Engineer Course</title>
+<meta name="description" content="Writing instructions that make models reliable, not just impressive in a demo.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Prompt engineering | AI Engineer Course">
+<meta property="og:description" content="Writing instructions that make models reliable, not just impressive in a demo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#apps">Building with LLMs</a></nav>
+    <h1>Prompt engineering</h1>
+    <p class="lede">Writing instructions that make models reliable, not just impressive in a demo.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="prompting" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Prompts are the cheapest lever you have. Good prompting often closes most of the gap before you reach for RAG or fine-tuning.</p></div>
+      <section><h2 id="write-like-a-clear-brief">Write like a clear brief</h2><p>Treat the model like a capable new colleague with no context. Say who the output is for, what good looks like, and what to avoid.</p>
+<ul><li>Put the role and rules in the system prompt.</li><li>Separate instructions from data with clear tags or delimiters.</li><li>Show two or three examples of the exact output you want.</li><li>Ask for the format you will parse, such as JSON matching a schema.</li></ul></section><section><h2 id="a-reliable-template">A reliable template</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-text">You review customer emails for a support team.
+
+Classify the email in &lt;email&gt; into one of: billing, bug, feature, other.
+Return JSON: {&quot;category&quot;: ..., &quot;urgency&quot;: 1-3, &quot;summary&quot;: &quot;one sentence&quot;}.
+If the email is not in English, still answer in English.
+
+&lt;email&gt;
+{email_text}
+&lt;/email&gt;</code></pre></div></section><section><h2 id="let-the-model-think">Let the model think</h2><p>For multi-step problems, asking the model to reason before answering improves accuracy. Many current models have a built-in reasoning mode; use it for hard tasks and skip it for simple ones to save latency.</p></section><section><h2 id="structured-output">Structured output</h2><p>Most providers can constrain output to a JSON schema. Use it instead of hoping the text parses, and validate it anyway with a library such as Pydantic.</p></section><section><h2 id="treat-prompts-as-code">Treat prompts as code</h2><p>Version prompts, test them against an eval set, and change one thing at a time. A prompt that works on three examples can fail on the fourth.</p>
+<div class="tip"><p>Keep a file of real inputs that broke your prompt. It becomes your first eval set.</p></div></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Vague instructions like &#x27;make it better&#x27;.</li><li>Mixing untrusted user text into instructions without delimiters.</li><li>Tweaking prompts by feel with no test set.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Turn a vague request into a prompt with a role, rules, examples and a schema.</li><li>Measure a prompt change on 30 or more examples.</li><li>Explain few-shot vs zero-shot prompting.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=T9aRN5JkmL8" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/T9aRN5JkmL8/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">AI prompt engineering: A deep dive</span>
+  <span class="video-meta"><span>Anthropic</span><span class="tag">Discussion</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is few-shot prompting and when does it help?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Including a few input-output examples in the prompt. It helps when the format or style is hard to describe in words, or when the task has subtle labelling rules.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you get reliable JSON from an LLM?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Use the provider&#x27;s structured-output or tool-calling feature with a schema, give an example, keep temperature low, validate with a schema library and retry with the validation error when it fails.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is prompt injection and how do you defend against it?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Untrusted content, like a web page or email, contains instructions the model follows. Defences: separate and label untrusted data, limit the tools and permissions available, require human approval for risky actions, filter outputs, and never rely on the prompt alone for security.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Chain-of-thought: what is it and what does it cost?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Asking the model to reason step by step before answering. It improves accuracy on multi-step problems but adds output tokens, latency and cost, so it should be used selectively.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=prompting">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="llms.html"><small>Previous</small><strong>Large language models</strong></a><a class="next" href="embeddings.html"><small>Next</small><strong>Embeddings and vector databases</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#write-like-a-clear-brief">Write like a clear brief</a></li><li><a href="#a-reliable-template">A reliable template</a></li><li><a href="#let-the-model-think">Let the model think</a></li><li><a href="#structured-output">Structured output</a></li><li><a href="#treat-prompts-as-code">Treat prompts as code</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = { modules: ["foundations:0", "foundations:1", "foundations:2", "foundations:3", "foundations:4", "foundations:5", "foundations:6", "ml:0", "ml:1", "ml:2", "ml:3", "ml:4", "ml:5", "ml:6", "dl:0", "dl:1", "dl:2", "dl:3", "dl:4", "dl:5", "dl:6", "llm:0", "llm:1", "llm:2", "llm:3", "llm:4", "llm:5", "apps:0", "apps:1", "apps:2", "apps:3", "apps:4", "apps:5", "apps:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "adapt:0", "adapt:1", "adapt:2", "adapt:3", "adapt:4", "adapt:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6"] };</script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
