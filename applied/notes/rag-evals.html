@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG evals | AI Engineer Course</title>
+<meta name="description" content="Measure retrieval and generation separately, with metrics like context precision, context recall, faithfulness and answer relevancy.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="RAG evals | AI Engineer Course">
+<meta property="og:description" content="Measure retrieval and generation separately, with metrics like context precision, context recall, faithfulness and answer relevancy.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#quality">Evals and guardrails</a></nav>
+    <h1>RAG evals</h1>
+    <p class="lede">Measure retrieval and generation separately, with metrics like context precision, context recall, faithfulness and answer relevancy.</p>
+    <div class="facts"><span><b>8 hours</b> of study</span><span><b>0</b> videos</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="rag-evals" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>A RAG system can fail in the retriever, the generator or both. Separate metrics tell you which part to fix, and interviewers expect you to name and explain them.</p></div>
+      <section><h2 id="build-the-test-set">Build the test set</h2><ul><li>50 to 200 real questions, each with the expected answer and the document or passage that contains it.</li><li>Include questions with no answer in the documents, multi-part questions and questions that need a table or image.</li><li>Generate extra candidates with a model if needed, then review them by hand.</li></ul></section><section><h2 id="retrieval-metrics">Retrieval metrics</h2><ul><li><strong>Recall@k / hit rate</strong>: did the right passage appear in the top k?</li><li><strong>MRR</strong>: how high did the first right passage rank?</li><li><strong>Context precision</strong>: of the passages retrieved, how many were actually relevant, and were the relevant ones ranked near the top?</li><li><strong>Context recall</strong>: did the retrieved passages contain everything needed to produce the expected answer?</li></ul></section><section><h2 id="generation-metrics">Generation metrics</h2><ul><li><strong>Faithfulness (groundedness)</strong>: is every claim in the answer supported by the retrieved passages? This is the main hallucination check.</li><li><strong>Answer relevancy</strong>: does the answer actually address the question?</li><li><strong>Answer correctness</strong>: does it match the reference answer?</li><li><strong>Citation accuracy</strong>: do the cited sources really support the sentences they&#x27;re attached to?</li><li><strong>Refusal behaviour</strong>: for unanswerable questions, does it say it doesn&#x27;t know?</li></ul></section><section><h2 id="tools">Tools</h2><p><strong>RAGAS</strong> is a popular open-source library with these metrics (context precision, context recall, faithfulness, response relevancy, noise sensitivity and more), mostly computed with an LLM judge. DeepEval, TruLens, LangSmith and Amazon Bedrock&#x27;s RAG evaluation offer similar checks. Whatever you use, compare the judge with human labels on a sample before trusting it.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">for case in cases:
+    hits = retrieve(case.question, k=5)
+    answer = generate(case.question, hits)
+    record(case.id,
+        recall_at_5 = case.source_id in [h.id for h in hits],
+        faithfulness = judge(&quot;Is every claim supported by the sources?&quot;, answer, hits),
+        relevancy = judge(&quot;Does this answer the question?&quot;, answer, case.question),
+        correct = judge(&quot;Does it match the reference?&quot;, answer, case.reference))</code></pre></div></section><section><h2 id="reading-the-results">Reading the results</h2><ul><li>Low recall: fix chunking, embeddings, hybrid search, query rewriting or filters.</li><li>Good recall, low precision: add a reranker or retrieve fewer passages.</li><li>Good context, low faithfulness: tighten the prompt, lower temperature or try a stronger model.</li><li>Always break results down by question type; one average hides broken categories.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Only scoring the final answer, so retrieval problems stay hidden.</li><li>Trusting LLM-judge scores without checking them against people.</li><li>A test set with no unanswerable questions.</li><li>Never refreshing the test set as documents change.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build a 50-question RAG test set with reference passages.</li><li>Compute recall@k, faithfulness and answer relevancy for two pipeline versions.</li><li>Explain each RAGAS metric to a non-specialist.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you evaluate a RAG system?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Separately score retrieval (recall@k, context precision, context recall) and generation (faithfulness, answer relevancy, correctness, citation accuracy) on a labelled question set, then track the same metrics on sampled live traffic.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is faithfulness in RAG evaluation?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Whether every claim in the answer is supported by the retrieved context. Low faithfulness means the model added information the sources don&#x27;t contain, which is a hallucination.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Context precision versus context recall?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Context precision asks whether the retrieved passages are relevant and well ranked. Context recall asks whether they contain all the information needed for the reference answer. Low recall means missing information; low precision means noise.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is RAGAS?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An open-source library for evaluating RAG pipelines with metrics such as context precision, context recall, faithfulness and response relevancy, mostly computed with an LLM judge.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=rag-evals">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="evals.html"><small>Previous</small><strong>Evals</strong></a><a class="next" href="guardrails.html"><small>Next</small><strong>Guardrails and safety</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#build-the-test-set">Build the test set</a></li><li><a href="#retrieval-metrics">Retrieval metrics</a></li><li><a href="#generation-metrics">Generation metrics</a></li><li><a href="#tools">Tools</a></li><li><a href="#reading-the-results">Reading the results</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

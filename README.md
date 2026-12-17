@@ -12,9 +12,9 @@ The home page lets you pick a track. Each has its own roadmap, notes, interview 
 
 Building products on top of language models, with no model training and no heavy maths.
 
-- **Roadmap**: 8 stages and 50 modules over about 22 weeks: software foundations, how LLMs behave, prompting and structured output, search and RAG, tools and agents, evals and guardrails, shipping to production, product and system design.
-- **Notes**: 14 topics, from Python for AI apps and web APIs to MCP, agents, evals, guardrails, LLMOps and AI system design.
-- **Interview questions**: 71 questions with model answers.
+- **Roadmap**: 8 stages and 69 modules over about 29 weeks: software foundations, how LLMs behave, prompting and LangChain, search and RAG, tools and agents, evals and guardrails, shipping to production, product and system design.
+- **Notes**: 25 topics, from Python for AI apps and web APIs to generative AI and model choice, LangChain, chunking, vector databases and metadata filtering, full RAG architecture, RAG over PDFs with images, MCP, LangGraph, A2A, agents, RAG evals, guardrails, token optimisation, Amazon Bedrock and AI system design.
+- **Interview questions**: 135 questions with model answers.
 - **Company-wise prep**: 8 guides (Google, Microsoft, Amazon and AWS, AI labs, enterprise SaaS, Indian product companies, IT services, AI startups).
 - **Videos**: 8 picks chosen by the site owner, including 3 full playlists (LangChain, RAG and LangGraph from CampusX), plus FastAPI, MCP, A2A, Google ADK and AWS Bedrock videos.
 

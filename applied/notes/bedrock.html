@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amazon Bedrock | AI Engineer Course</title>
+<meta name="description" content="Build generative AI apps on AWS with managed models, Knowledge Bases for RAG, agents and Guardrails.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Amazon Bedrock | AI Engineer Course">
+<meta property="og:description" content="Build generative AI apps on AWS with managed models, Knowledge Bases for RAG, agents and Guardrails.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#ship">Shipping to production</a></nav>
+    <h1>Amazon Bedrock</h1>
+    <p class="lede">Build generative AI apps on AWS with managed models, Knowledge Bases for RAG, agents and Guardrails.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="bedrock" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Many companies, especially enterprises and services firms, build on AWS. Bedrock gives them many models behind one API inside their own AWS account, and it appears in a large share of applied AI job posts in India.</p></div>
+      <section><h2 id="what-bedrock-gives-you">What Bedrock gives you</h2><ul><li><strong>Many models, one API</strong>: Anthropic Claude, Amazon Nova and Titan, Meta Llama, Mistral, Cohere, DeepSeek and others, billed per token.</li><li><strong>Knowledge Bases</strong>: managed RAG: ingest from S3 and other sources, chunk, embed and store in a vector store such as OpenSearch Serverless, Aurora PostgreSQL or S3 Vectors.</li><li><strong>Agents</strong>: managed agents that call your APIs through action groups (usually Lambda functions); <strong>AgentCore</strong> for running and operating your own agents built with any framework.</li><li><strong>Guardrails</strong>: content filters, denied topics, word filters, PII masking and contextual grounding checks.</li><li><strong>Evaluations</strong>, batch inference, prompt management and model customisation.</li></ul>
+<p>Data stays in your AWS account and region, access is controlled with IAM, and calls are logged with CloudTrail, which is why enterprises like it.</p></section><section><h2 id="calling-a-model-with-the-converse-api">Calling a model with the Converse API</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">import boto3
+
+br = boto3.client(&quot;bedrock-runtime&quot;, region_name=&quot;ap-south-1&quot;)
+resp = br.converse(
+    modelId=MODEL_ID,   # copy the model or inference profile ID from the Bedrock console
+    system=[{&quot;text&quot;: &quot;You answer HR policy questions briefly.&quot;}],
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: &quot;How many casual leaves do I get?&quot;}]}],
+    inferenceConfig={&quot;maxTokens&quot;: 300, &quot;temperature&quot;: 0.2},
+)
+print(resp[&quot;output&quot;][&quot;message&quot;][&quot;content&quot;][0][&quot;text&quot;])
+print(resp[&quot;usage&quot;])   # input and output token counts</code></pre></div>
+<p>Converse works the same way across models, supports tool use and images, and has a streaming version, <code>converse_stream</code>. Some models are reached through <strong>cross-region inference profiles</strong>, which spread load across regions.</p></section><section><h2 id="rag-with-knowledge-bases">RAG with Knowledge Bases</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">agent_rt = boto3.client(&quot;bedrock-agent-runtime&quot;)
+resp = agent_rt.retrieve_and_generate(
+    input={&quot;text&quot;: question},
+    retrieveAndGenerateConfiguration={
+        &quot;type&quot;: &quot;KNOWLEDGE_BASE&quot;,
+        &quot;knowledgeBaseConfiguration&quot;: {&quot;knowledgeBaseId&quot;: KB_ID, &quot;modelArn&quot;: MODEL_ARN},
+    },
+)
+print(resp[&quot;output&quot;][&quot;text&quot;])
+for c in resp[&quot;citations&quot;]:
+    print([r[&quot;location&quot;] for r in c[&quot;retrievedReferences&quot;]])</code></pre></div>
+<p>Use <code>retrieve</code> instead when you want only the passages and your own prompt. Knowledge Bases support chunking choices (fixed, hierarchical, semantic or none), metadata filters and parsing of PDFs with tables and images.</p></section><section><h2 id="guardrails">Guardrails</h2><p>Create a guardrail once and attach it to Converse calls with <code>guardrailConfig</code>, to Knowledge Bases and to Agents, or call the standalone <code>ApplyGuardrail</code> API to check any text, including output from models outside Bedrock. It can block harmful content, refuse denied topics, mask PII and flag answers that aren&#x27;t grounded in the source.</p></section><section><h2 id="cost-and-limits">Cost and limits</h2><ul><li>On-demand pricing per input and output token; batch inference is cheaper for offline jobs.</li><li>Prompt caching on supported models.</li><li>Watch per-model quotas (requests and tokens per minute) and request increases before launch.</li><li>Check that the model you need is available in your region.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Hard-coding a model ID that isn&#x27;t available in your region.</li><li>Forgetting IAM permissions for the runtime and the knowledge base role.</li><li>Hitting default quotas on launch day.</li><li>Assuming a guardrail replaces permission checks in your code.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Call two different models through Converse with the same code.</li><li>Build a Knowledge Base over an S3 folder and query it with citations.</li><li>Attach a guardrail that masks phone numbers and blocks a denied topic.</li><li>Explain when you&#x27;d use Bedrock Agents, AgentCore or your own LangGraph agent.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=2maPaQutcWs" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/2maPaQutcWs/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">Generative AI In AWS-AWS Bedrock Crash Course</span>
+  <span class="video-meta"><span>Krish Naik</span><span class="tag">Crash course</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is Amazon Bedrock?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A managed AWS service that offers many foundation models through one API, plus Knowledge Bases for RAG, Agents and AgentCore, Guardrails, evaluations and batch inference, with data kept in your AWS account and controlled by IAM.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the Converse API?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Bedrock&#x27;s unified chat API. The same request format of messages, system prompt and inference settings works across models, with support for tools, images and streaming through converse_stream.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do Bedrock Knowledge Bases work?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>You point them at data sources such as S3. Bedrock parses, chunks and embeds the documents and stores vectors in a store such as OpenSearch Serverless. At query time retrieve returns passages, and retrieve_and_generate returns an answer with citations.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What can Bedrock Guardrails do?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Filter harmful content, block denied topics, filter words, detect and mask PII, and check whether an answer is grounded in the source and relevant to the query. They attach to model calls, knowledge bases and agents, or run standalone through ApplyGuardrail.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=bedrock">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="token-optimisation.html"><small>Previous</small><strong>Token optimisation</strong></a><a class="next" href="ai-product.html"><small>Next</small><strong>Designing AI products</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-bedrock-gives-you">What Bedrock gives you</a></li><li><a href="#calling-a-model-with-the-converse-api">Calling a model with the Converse API</a></li><li><a href="#rag-with-knowledge-bases">RAG with Knowledge Bases</a></li><li><a href="#guardrails">Guardrails</a></li><li><a href="#cost-and-limits">Cost and limits</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

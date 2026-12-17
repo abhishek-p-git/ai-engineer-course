@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LangChain | AI Engineer Course</title>
+<meta name="description" content="Use LangChain&#x27;s building blocks for prompts, models, output parsing, retrieval and simple agents without being locked into one provider.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="LangChain | AI Engineer Course">
+<meta property="og:description" content="Use LangChain&#x27;s building blocks for prompts, models, output parsing, retrieval and simple agents without being locked into one provider.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#prompting">Prompting, structured output and LangChain</a></nav>
+    <h1>LangChain</h1>
+    <p class="lede">Use LangChain&#x27;s building blocks for prompts, models, output parsing, retrieval and simple agents without being locked into one provider.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="langchain" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>LangChain is the most common framework in job descriptions for applied AI roles. Knowing what it gives you, and when plain code is simpler, comes up in nearly every interview.</p></div>
+      <section><h2 id="what-langchain-is-for">What LangChain is for</h2><p>LangChain is an open-source framework with standard interfaces for chat models, prompts, tools, retrievers and output parsers. You can switch providers by changing one line, and its pieces plug into each other.</p>
+<ul><li><code>langchain-core</code>: the base interfaces and the pipe syntax for chaining.</li><li>Provider packages such as <code>langchain-openai</code>, <code>langchain-anthropic</code> and <code>langchain-aws</code>.</li><li><code>langchain</code>: higher-level helpers such as <code>create_agent</code>.</li><li>LangGraph (its own note) for stateful, multi-step agents; LangSmith for tracing and evals.</li></ul></section><section><h2 id="a-chain-prompt-model-parser">A chain: prompt, model, parser</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">from langchain.chat_models import init_chat_model
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+model = init_chat_model(&quot;provider:model-name&quot;)  # e.g. an OpenAI, Anthropic or Bedrock model
+prompt = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;You summarise support tickets in one sentence.&quot;),
+    (&quot;user&quot;, &quot;{ticket}&quot;),
+])
+chain = prompt | model | StrOutputParser()
+print(chain.invoke({&quot;ticket&quot;: &quot;My card was charged twice for order A-1029.&quot;}))</code></pre></div>
+<p>The <code>|</code> operator joins runnables into a pipeline. Every runnable supports <code>invoke</code>, <code>batch</code> and <code>stream</code>.</p></section><section><h2 id="structured-output">Structured output</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">from pydantic import BaseModel
+
+class Ticket(BaseModel):
+    category: str
+    urgent: bool
+
+classifier = model.with_structured_output(Ticket)
+classifier.invoke(&quot;The site is down for all customers!&quot;)  # -&gt; Ticket(category=..., urgent=True)</code></pre></div></section><section><h2 id="retrieval-building-blocks">Retrieval building blocks</h2><ul><li><strong>Document loaders</strong> read PDFs, web pages, databases and more into <code>Document</code> objects with metadata.</li><li><strong>Text splitters</strong> such as <code>RecursiveCharacterTextSplitter</code> (from <code>langchain_text_splitters</code>) chunk them.</li><li><strong>Vector stores</strong> wrap pgvector, Pinecone, Qdrant, Chroma, OpenSearch and others; <code>.as_retriever()</code> turns one into a retriever.</li><li>Combine a retriever, a prompt and a model into a RAG chain, or give the retriever to an agent as a tool.</li></ul></section><section><h2 id="a-simple-agent">A simple agent</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">from langchain.agents import create_agent
+
+def get_order_status(order_id: str) -&gt; str:
+    &quot;&quot;&quot;Look up the delivery status of one order.&quot;&quot;&quot;
+    return orders.status(order_id)
+
+agent = create_agent(model=&quot;provider:model-name&quot;, tools=[get_order_status],
+                     system_prompt=&quot;You are a helpful support assistant.&quot;)
+result = agent.invoke({&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Where is order A-1029?&quot;}]})
+print(result[&quot;messages&quot;][-1].content)</code></pre></div>
+<p>The function&#x27;s name, docstring and type hints become the tool description, so write them carefully. <code>create_agent</code> runs on LangGraph underneath.</p></section><section><h2 id="when-not-to-use-it">When not to use it</h2><p>For one or two model calls, the provider&#x27;s own SDK is simpler and easier to debug. Reach for LangChain when you want provider switching, its integrations, or LangGraph for complex flows. Pin versions: the APIs have changed a lot between major releases.</p></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Copying old tutorials that use removed APIs such as <code>LLMChain</code>; check the current docs.</li><li>Adding the framework for a single API call.</li><li>Not turning on tracing, then being unable to see what prompt was actually sent.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build a prompt | model | parser chain and stream its output.</li><li>Return a Pydantic object with <code>with_structured_output</code>.</li><li>Build a small RAG chain over 20 documents with a retriever.</li><li>Explain when you would use plain SDK calls instead.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">21 videos</span></span>
+  <span><span class="video-title">Generative AI using LangChain</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is LangChain and why use it?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An open-source framework with standard interfaces for models, prompts, tools, retrievers and parsers. It lets you swap providers easily, reuse many integrations and compose steps into chains, with LangGraph for stateful agents and LangSmith for tracing.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What does the pipe operator do in LangChain?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>It composes runnables into a sequence, so the output of one becomes the input of the next, such as prompt | model | parser. The result is itself a runnable with invoke, batch and stream.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you get structured output from a model in LangChain?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Define a Pydantic model or JSON schema and call with_structured_output on the chat model. It uses the provider&#x27;s tool or JSON mode and returns a validated object.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between LangChain and LangGraph?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>LangChain gives building blocks and quick helpers such as create_agent. LangGraph is a lower-level library for building stateful graphs with loops, branching, persistence and human-in-the-loop. LangChain&#x27;s agents run on LangGraph.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=langchain">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="structured-output.html"><small>Previous</small><strong>Structured output</strong></a><a class="next" href="embeddings-search.html"><small>Next</small><strong>Embeddings and search</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-langchain-is-for">What LangChain is for</a></li><li><a href="#a-chain-prompt-model-parser">A chain: prompt, model, parser</a></li><li><a href="#structured-output">Structured output</a></li><li><a href="#retrieval-building-blocks">Retrieval building blocks</a></li><li><a href="#a-simple-agent">A simple agent</a></li><li><a href="#when-not-to-use-it">When not to use it</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

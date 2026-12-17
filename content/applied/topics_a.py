@@ -277,6 +277,7 @@ TOPICS_A = [
                     "**A managed vector database** when you need scale, filtering and operations handled for you.",
                 ]),
                 ("tip", "Store metadata such as source, date and access rights next to every vector. You'll need it for filters and citations."),
+                "The **Vector databases and metadata filtering** note compares stores and explains indexes and filters in depth. **Generative AI and choosing models** covers which embedding model to pick.",
             ]),
             ("Hybrid search and reranking", [
                 "Keyword search (BM25) is better for exact terms like error codes, product names and IDs. Combine keyword and vector results, then use a reranker model or API to reorder the top 20 to 50 before you pick the best few.",
@@ -309,13 +310,28 @@ TOPICS_A = [
         summary="Answer from your own documents with citations, and say 'I don't know' when they don't cover it.",
         why="RAG is the most common pattern in applied AI. It adds private and up-to-date knowledge to a model without any training.",
         sections=[
-            ("The pipeline", [
-                ("ol", [
-                    "**Ingest**: load documents and clean them.",
-                    "**Chunk**: split them on headings or paragraphs into passages of a few hundred tokens.",
-                    "**Embed and index**: store vectors with metadata.",
-                    "**Retrieve**: find the best passages for the question.",
-                    "**Generate**: answer only from those passages and cite them.",
+            ("The full architecture", [
+                "A production RAG system is two pipelines that share an index. The ingestion pipeline runs in the background whenever documents change; the query pipeline runs for every question.",
+                ("code", "text", "INGESTION (offline, on every document change)\n  sources (S3, SharePoint, Confluence, DB)\n    -> load and parse (layout, OCR, tables, images)\n    -> clean (remove boilerplate, deduplicate)\n    -> chunk (structure-aware) + add context headers\n    -> enrich metadata (title, section, page, date, owner, access groups)\n    -> embed -> upsert into vector index (+ keyword index)\n\nQUERY (online, per question)\n  question + chat history + user identity\n    -> rewrite into a stand-alone query (optional: multi-query, HyDE)\n    -> build filters (tenant, permissions, self-query fields)\n    -> hybrid retrieve top 20-50 (vector + BM25)\n    -> rerank -> keep top 3-8\n    -> prompt: rules + sources with ids + question\n    -> LLM answer with citations, or \"I don't know\"\n    -> guardrails (grounding, PII) -> response + logged trace"),
+            ]),
+            ("Ingestion in detail", [
+                ("ul", [
+                    "**Connectors**: pull from each source on a schedule or on change events, and keep a document id, version and last-modified time.",
+                    "**Parsing**: use layout-aware parsing for PDFs; see the **RAG over PDFs with images and tables** note.",
+                    "**Chunking**: see the **Chunking strategies** note.",
+                    "**Incremental updates**: re-embed only changed documents and delete chunks of removed ones, so the index never serves deleted content.",
+                    "**Versioning**: record the embedding model and chunking settings with each index version so you can rebuild and roll back.",
+                ]),
+            ]),
+            ("The query pipeline in detail", [
+                ("ul", [
+                    "**Query rewriting**: turn 'and what about Pune?' into 'What is the travel allowance for Pune?' using the chat history.",
+                    "**Multi-query**: generate two or three phrasings and merge their results, which helps vague questions.",
+                    "**HyDE**: ask the model to write a hypothetical answer, embed that, and search with it. Answers look more like documents than questions do, which can improve recall.",
+                    "**Decomposition**: split a comparison question into sub-questions, retrieve for each, then combine.",
+                    "**Hybrid retrieval**: merge vector and keyword results, often with reciprocal rank fusion.",
+                    "**Reranking**: a cross-encoder reranker (such as Cohere Rerank, a BGE reranker or a Bedrock rerank model) reads the question and each passage together and reorders them far more accurately than vector similarity alone.",
+                    "**Context assembly**: order passages by relevance, remove duplicates, stay within a token budget and give each an id for citations.",
                 ]),
             ]),
             ("A minimal version", [
@@ -331,13 +347,15 @@ TOPICS_A = [
                 ("tip", "Most RAG failures are retrieval failures. Check whether the right passage was retrieved before you change the prompt."),
             ]),
             ("Evaluating RAG", [
-                "Score the halves separately. Retrieval: was the right passage in the top k? Generation: is the answer faithful to the sources, does it answer the question, and are the citations correct?",
+                "Score the halves separately. Retrieval: was the right passage in the top k? Generation: is the answer faithful to the sources, does it answer the question, and are the citations correct? The **RAG evals** note covers the metrics and tools.",
             ]),
             ("When the basics aren't enough", [
                 ("ul", [
                     "Very long documents: summarise sections or use a model with a larger context for the final step.",
                     "Questions that need several lookups: let an agent search more than once.",
                     "Tables and structured data: query a database with generated SQL instead of embedding rows.",
+                    "**Agentic RAG**: give an agent search as a tool so it can decide what to look up, check results and search again.",
+                    "**Graph RAG**: extract entities and relationships into a knowledge graph for questions about how things connect across many documents.",
                 ]),
             ]),
         ],
@@ -359,6 +377,9 @@ TOPICS_A = [
             ("Users say the RAG bot gives wrong answers. How do you debug it?", "Take failing questions and check retrieval first: was the right passage in the top k? If not, fix chunking, query rewriting, hybrid search or reranking. If it was, fix the prompt, citations or model. Add the cases to the eval set.", "Medium"),
             ("How do you stop a RAG system from leaking documents a user can't see?", "Store access rights as metadata and filter at retrieval time based on the signed-in user, before anything reaches the model. Never rely on the prompt to hide content.", "Medium"),
             ("When is RAG the wrong tool?", "When the answer needs aggregation over structured data (use SQL or an API), when knowledge is small enough to fit in the prompt, or when the problem is about style or format rather than missing facts.", "Hard"),
+            ("Walk through the full architecture of a production RAG system.", "An ingestion pipeline loads, parses, cleans, chunks, adds metadata, embeds and upserts documents incrementally. A query pipeline rewrites the question, applies permission and metadata filters, runs hybrid retrieval, reranks, assembles a token-budgeted context with ids, generates a cited answer or a refusal, applies guardrails and logs a trace for evaluation.", "Hard"),
+            ("What is HyDE?", "Hypothetical Document Embeddings: the model first writes a plausible answer to the question, and you embed that answer to search, because it looks more like the stored documents than the short question does. It can raise recall but adds a model call and can mislead on very specific questions.", "Medium"),
+            ("Why use a reranker?", "Vector search compares a query vector and a passage vector independently, which is fast but rough. A cross-encoder reranker reads the query and each candidate passage together and scores relevance much more accurately, so you retrieve broadly and keep only the best few.", "Medium"),
             ("How would you evaluate a RAG system end to end?", "Build a set of real questions with expected sources and answers. Measure retrieval recall@k, answer faithfulness to sources, answer relevance and citation accuracy, using code checks and an LLM judge validated against human labels.", "Hard"),
         ],
     ),

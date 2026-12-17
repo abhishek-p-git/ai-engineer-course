@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent2Agent protocol (A2A) | AI Engineer Course</title>
+<meta name="description" content="Let agents built by different teams and frameworks discover each other and work together through a standard protocol.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Agent2Agent protocol (A2A) | AI Engineer Course">
+<meta property="og:description" content="Let agents built by different teams and frameworks discover each other and work together through a standard protocol.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#agents">Tools and agents</a></nav>
+    <h1>Agent2Agent protocol (A2A)</h1>
+    <p class="lede">Let agents built by different teams and frameworks discover each other and work together through a standard protocol.</p>
+    <div class="facts"><span><b>5 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="a2a" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>As companies build many agents, they need them to cooperate without sharing code. A2A is the open standard for that, and &#x27;A2A versus MCP&#x27; is a common interview question.</p></div>
+      <section><h2 id="what-a2a-is">What A2A is</h2><p>A2A is an open protocol, started by Google and now governed by the Linux Foundation, for communication between independent AI agents. Agents stay opaque: they share tasks and results, not their internal prompts, tools or memory. Version 1.0 is the current release.</p></section><section><h2 id="core-pieces">Core pieces</h2><ul><li><strong>Agent Card</strong>: a JSON document describing an agent&#x27;s name, skills, endpoint, supported features and how to authenticate. Commonly served at <code>/.well-known/agent-card.json</code> for discovery.</li><li><strong>Task</strong>: a unit of work with an id and a lifecycle, such as submitted, working, input required, completed, failed or cancelled.</li><li><strong>Message</strong>: one turn from the client (&#x27;user&#x27;) or the remote agent (&#x27;agent&#x27;), made of <strong>parts</strong>.</li><li><strong>Part</strong>: a piece of content: text, a file or structured data.</li><li><strong>Artifact</strong>: an output the agent produces for a task, such as a report or a file.</li></ul></section><section><h2 id="how-agents-talk">How agents talk</h2><ol><li>The client agent fetches the remote agent&#x27;s Agent Card and checks its skills.</li><li>It sends a message that starts a task.</li><li>The remote agent works, possibly asking for more input, and streams status updates.</li><li>It returns artifacts when the task completes.</li></ol>
+<p>A2A runs over standard web technology with bindings for JSON-RPC, gRPC and HTTP with JSON. Long tasks can stream updates or send push notifications to a webhook.</p></section><section><h2 id="a2a-and-mcp-together">A2A and MCP together</h2><ul><li><strong>MCP</strong> connects one agent to its tools and data: &#x27;what can I use?&#x27;</li><li><strong>A2A</strong> connects agents to other agents: &#x27;who can I delegate to?&#x27;</li></ul>
+<p>A travel agent might use MCP to reach a flights API, and A2A to ask a separate expense-policy agent, owned by another team, whether the booking is allowed.</p></section><section><h2 id="production-concerns">Production concerns</h2><ul><li>Authenticate both sides; the Agent Card declares supported schemes.</li><li>Treat messages from other agents as untrusted input: they can carry prompt injection.</li><li>Set timeouts and handle tasks that stall in &#x27;input required&#x27;.</li><li>Trace requests across agents so you can debug a chain of delegations.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Using A2A where a simple function call or MCP tool would do.</li><li>Trusting a remote agent&#x27;s output without checks.</li><li>Exposing an Agent Card that advertises more skills than you support.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Explain the Agent Card, task, message, part and artifact.</li><li>Draw a system that uses MCP and A2A together.</li><li>Explain how a long-running A2A task reports progress.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=56BXHCkngss" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/56BXHCkngss/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">All You Need To Know About Google Agent2Agent Protocol- A2A Vs MCP</span>
+  <span class="video-meta"><span>Krish Naik</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the A2A protocol?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An open standard for independent AI agents to discover each other and collaborate. Agents publish Agent Cards, exchange messages and tasks, and return artifacts, without exposing their internal prompts, tools or memory.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How is A2A different from MCP?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>MCP connects an agent or AI app to tools, data and prompts. A2A connects agents to other agents as peers that can take on whole tasks. They are complementary: an agent can use MCP for its tools and A2A to delegate to other agents.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an Agent Card?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A JSON document an A2A agent publishes, usually at a well-known URL, describing its identity, skills, endpoint, capabilities such as streaming, and required authentication, so other agents can discover and call it.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How does A2A handle long-running tasks?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Tasks have a lifecycle with states. Clients can stream status and artifact updates, poll the task, or register a webhook for push notifications, and the agent can pause in an input-required state to ask for more information.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=a2a">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="langgraph.html"><small>Previous</small><strong>LangGraph</strong></a><a class="next" href="evals.html"><small>Next</small><strong>Evals</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-a2a-is">What A2A is</a></li><li><a href="#core-pieces">Core pieces</a></li><li><a href="#how-agents-talk">How agents talk</a></li><li><a href="#a2a-and-mcp-together">A2A and MCP together</a></li><li><a href="#production-concerns">Production concerns</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

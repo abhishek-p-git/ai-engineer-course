@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token optimisation | AI Engineer Course</title>
+<meta name="description" content="Cut cost and latency by sending, generating and paying for fewer tokens, without losing quality.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Token optimisation | AI Engineer Course">
+<meta property="og:description" content="Cut cost and latency by sending, generating and paying for fewer tokens, without losing quality.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#ship">Shipping to production</a></nav>
+    <h1>Token optimisation</h1>
+    <p class="lede">Cut cost and latency by sending, generating and paying for fewer tokens, without losing quality.</p>
+    <div class="facts"><span><b>6 hours</b> of study</span><span><b>0</b> videos</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="token-optimisation" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Tokens are the unit you pay for and wait for. A few simple techniques often cut an AI feature&#x27;s bill by half or more.</p></div>
+      <section><h2 id="measure-first">Measure first</h2><p>Log input tokens, output tokens, cached tokens, model and cost for every call, grouped by feature. Most of the cost usually comes from one or two places, such as long chat histories or too many retrieved chunks.</p></section><section><h2 id="send-fewer-input-tokens">Send fewer input tokens</h2><ul><li>Retrieve fewer, better chunks: rerank and keep the top 3 to 5 instead of 20.</li><li>Summarise or trim long chat histories; keep the last few turns plus a running summary.</li><li>Trim tool results to the fields the model needs instead of whole API responses.</li><li>Shorten system prompts: remove repetition, keep the rules that change behaviour.</li><li>Downscale images to the size the task needs; images can cost many tokens.</li></ul></section><section><h2 id="prompt-caching">Prompt caching</h2><p>Most providers can cache a long, unchanging prompt prefix (system prompt, tool definitions, a large document) and charge much less for it on later calls, with faster responses. Put static content first and changing content last so the prefix stays identical.</p>
+<div class="tip"><p>Check each provider&#x27;s rules: some cache automatically, others need explicit cache markers, and caches expire after a few minutes without use.</p></div></section><section><h2 id="generate-fewer-output-tokens">Generate fewer output tokens</h2><ul><li>Ask for the length you need and set a max output tokens limit.</li><li>Use structured output with short field names instead of prose when code will read it.</li><li>Use reasoning models only where needed; their thinking tokens are billed.</li></ul></section><section><h2 id="pay-less-per-token">Pay less per token</h2><ul><li><strong>Model routing</strong>: send easy requests to a small model, hard ones to a large model.</li><li><strong>Batch APIs</strong>: run non-urgent jobs in bulk at a discount.</li><li><strong>Response caching</strong>: reuse answers for repeated questions; semantic caching matches similar questions, but check for stale or wrong reuse.</li><li>Count tokens with the provider&#x27;s tokenizer or token-counting endpoint before sending very large prompts.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Optimising cost without an eval set, so quality quietly drops.</li><li>Putting the current date or user name at the start of the prompt, which breaks prefix caching.</li><li>Semantic caching that serves one user&#x27;s answer to another.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Show a cost breakdown per feature and cut the biggest one by 30 percent.</li><li>Set up prompt caching and show cached tokens in your logs.</li><li>Route requests between two models and prove quality held on your evals.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you reduce the cost of an LLM feature?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Measure token use per feature, then trim context (fewer chunks, summarised history, smaller tool outputs), use prompt caching for static prefixes, cap output length, route easy requests to smaller models, batch offline jobs and cache repeated answers, checking evals after each change.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is prompt caching and how do you benefit from it?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Providers store the processed form of a repeated prompt prefix and bill it at a lower rate on later calls, which also lowers latency. Keep static content like system prompts and tool definitions at the start and unchanged.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why do input and output tokens matter differently?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>They are priced separately, and output tokens usually cost several times more and are generated one at a time, so they drive latency. Long outputs hurt both cost and speed.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is model routing?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Choosing which model handles a request based on its difficulty or type, so cheap small models handle most traffic and expensive models handle only what needs them.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=token-optimisation">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="production.html"><small>Previous</small><strong>Shipping to production</strong></a><a class="next" href="bedrock.html"><small>Next</small><strong>Amazon Bedrock</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#measure-first">Measure first</a></li><li><a href="#send-fewer-input-tokens">Send fewer input tokens</a></li><li><a href="#prompt-caching">Prompt caching</a></li><li><a href="#generate-fewer-output-tokens">Generate fewer output tokens</a></li><li><a href="#pay-less-per-token">Pay less per token</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

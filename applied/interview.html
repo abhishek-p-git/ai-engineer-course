@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Interview questions | AI Engineer Course</title>
-<meta name="description" content="71 Applied AI engineer interview questions with model answers, filterable by topic and difficulty.">
+<meta name="description" content="135 Applied AI engineer interview questions with model answers, filterable by topic and difficulty.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Interview questions | AI Engineer Course">
-<meta property="og:description" content="71 Applied AI engineer interview questions with model answers, filterable by topic and difficulty.">
+<meta property="og:description" content="135 Applied AI engineer interview questions with model answers, filterable by topic and difficulty.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -25,7 +25,7 @@
 <main id="main">
 <div class="wrap page-head">
   <h1 class="page-enter">Interview questions</h1>
-  <p class="lede page-enter-2">71 questions asked in applied AI and GenAI engineering interviews, with short model answers. Answer out loud first, then open the answer to compare.</p>
+  <p class="lede page-enter-2">135 questions asked in applied AI and GenAI engineering interviews, with short model answers. Answer out loud first, then open the answer to compare.</p>
 </div>
 <div class="wrap page-enter-3" style="padding-bottom:96px">
   <div class="toolbar">
@@ -37,8 +37,8 @@
       <button type="button" data-filter-level="hard" aria-pressed="false">Hard</button>
     </div>
   </div>
-  <div class="chips" role="group" aria-label="Topic"><button type="button" data-filter-topic="all" aria-pressed="true">All topics</button><button type="button" data-filter-topic="python-apps" aria-pressed="false">Python for AI apps</button><button type="button" data-filter-topic="web-apis" aria-pressed="false">Web APIs and backends</button><button type="button" data-filter-topic="llm-basics" aria-pressed="false">How LLMs behave</button><button type="button" data-filter-topic="prompting" aria-pressed="false">Prompting</button><button type="button" data-filter-topic="structured-output" aria-pressed="false">Structured output</button><button type="button" data-filter-topic="embeddings-search" aria-pressed="false">Embeddings and search</button><button type="button" data-filter-topic="rag" aria-pressed="false">Retrieval-augmented generation</button><button type="button" data-filter-topic="tool-calling" aria-pressed="false">Tool calling and MCP</button><button type="button" data-filter-topic="agents" aria-pressed="false">Agents and workflows</button><button type="button" data-filter-topic="evals" aria-pressed="false">Evals</button><button type="button" data-filter-topic="guardrails" aria-pressed="false">Guardrails and safety</button><button type="button" data-filter-topic="production" aria-pressed="false">Shipping to production</button><button type="button" data-filter-topic="ai-product" aria-pressed="false">Designing AI products</button><button type="button" data-filter-topic="system-design" aria-pressed="false">AI system design</button></div>
-  <div class="section-head" style="margin-bottom:8px"><span class="muted" data-count aria-live="polite">71 questions</span><button class="linkish" type="button" data-expand>Show all answers</button></div>
+  <div class="chips" role="group" aria-label="Topic"><button type="button" data-filter-topic="all" aria-pressed="true">All topics</button><button type="button" data-filter-topic="python-apps" aria-pressed="false">Python for AI apps</button><button type="button" data-filter-topic="web-apis" aria-pressed="false">Web APIs and backends</button><button type="button" data-filter-topic="llm-basics" aria-pressed="false">How LLMs behave</button><button type="button" data-filter-topic="genai-basics" aria-pressed="false">Generative AI and choosing models</button><button type="button" data-filter-topic="prompting" aria-pressed="false">Prompting</button><button type="button" data-filter-topic="structured-output" aria-pressed="false">Structured output</button><button type="button" data-filter-topic="langchain" aria-pressed="false">LangChain</button><button type="button" data-filter-topic="embeddings-search" aria-pressed="false">Embeddings and search</button><button type="button" data-filter-topic="chunking" aria-pressed="false">Chunking strategies</button><button type="button" data-filter-topic="vector-db" aria-pressed="false">Vector databases and metadata filtering</button><button type="button" data-filter-topic="rag" aria-pressed="false">Retrieval-augmented generation</button><button type="button" data-filter-topic="multimodal-rag" aria-pressed="false">RAG over PDFs with images and tables</button><button type="button" data-filter-topic="tool-calling" aria-pressed="false">Tool calling</button><button type="button" data-filter-topic="mcp" aria-pressed="false">Model Context Protocol (MCP)</button><button type="button" data-filter-topic="agents" aria-pressed="false">Agents and workflows</button><button type="button" data-filter-topic="langgraph" aria-pressed="false">LangGraph</button><button type="button" data-filter-topic="a2a" aria-pressed="false">Agent2Agent protocol (A2A)</button><button type="button" data-filter-topic="evals" aria-pressed="false">Evals</button><button type="button" data-filter-topic="rag-evals" aria-pressed="false">RAG evals</button><button type="button" data-filter-topic="guardrails" aria-pressed="false">Guardrails and safety</button><button type="button" data-filter-topic="production" aria-pressed="false">Shipping to production</button><button type="button" data-filter-topic="token-optimisation" aria-pressed="false">Token optimisation</button><button type="button" data-filter-topic="bedrock" aria-pressed="false">Amazon Bedrock</button><button type="button" data-filter-topic="ai-product" aria-pressed="false">Designing AI products</button><button type="button" data-filter-topic="system-design" aria-pressed="false">AI system design</button></div>
+  <div class="section-head" style="margin-bottom:8px"><span class="muted" data-count aria-live="polite">135 questions</span><button class="linkish" type="button" data-expand>Show all answers</button></div>
   <div class="read" data-qa style="max-width:820px"><section class="qa-group" data-group="python-apps"><h2><a href="notes/python-apps.html" style="color:inherit">Python for AI apps</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Why validate model output with something like Pydantic?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>A model can return text that looks right but has missing fields, wrong types or extra keys. Validation turns that into a clear error you can retry or handle, instead of a crash three functions later.</p></div>
@@ -84,6 +84,24 @@
 </details><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How does a chatbot remember earlier messages?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>It doesn&#x27;t, between calls. The application resends the conversation history with each request, often trimmed or summarised to fit the context window, or stores facts and retrieves them when relevant.</p></div>
+</details></section><section class="qa-group" data-group="genai-basics"><h2><a href="notes/genai-basics.html" style="color:inherit">Generative AI and choosing models</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is generative AI?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Models that create new content such as text, code, images or audio from a prompt. LLMs generate text by predicting the next token; image models usually use diffusion. Applied engineers use them through APIs and steer them with prompts, context and tools.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain how an LLM generates a reply, at a high level.</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>The prompt is split into tokens. A transformer uses attention to weigh earlier tokens and predicts the most suitable next token, appends it and repeats until a stop condition. Settings like temperature control how much randomness goes into each choice.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How is an LLM different from a diffusion model?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>An LLM generates text one token at a time from left to right. A diffusion model generates an image by starting from random noise and refining it over many steps towards something that matches the prompt.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you choose between a large model and a small one?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Measure both on an eval set from your real task. Use the small model where it meets the quality bar, since it&#x27;s faster and cheaper, and route only the hard cases to the large one.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you choose an embedding model?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Shortlist from MTEB and provider options, then measure recall on your own queries and documents. Weigh language support, max input length, dimensions and storage cost, price, and whether you can host it where your data must stay.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Closed API model or open-weight model?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Closed APIs give top quality with no infrastructure. Open-weight models give control over data, cost at high volume and customisation, but you run or rent the hosting. Many teams start with an API and move specific workloads later.</p></div>
 </details></section><section class="qa-group" data-group="prompting"><h2><a href="notes/prompting.html" style="color:inherit">Prompting</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What makes a good prompt?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>A clear goal, relevant context, explicit constraints, examples where helpful, delimiters around inputs and an exact output format. It reads like a brief you&#x27;d give a capable new colleague.</p></div>
@@ -114,6 +132,21 @@
 </details><details class="qa" data-level="hard">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Design a ticket triage feature that routes emails to teams.</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>Define a schema with category, urgency and a short summary; classify with a small model at low temperature; validate; send low-confidence or &#x27;other&#x27; cases to a human queue; log decisions; and evaluate monthly against agent corrections.</p></div>
+</details></section><section class="qa-group" data-group="langchain"><h2><a href="notes/langchain.html" style="color:inherit">LangChain</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is LangChain and why use it?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An open-source framework with standard interfaces for models, prompts, tools, retrievers and parsers. It lets you swap providers easily, reuse many integrations and compose steps into chains, with LangGraph for stateful agents and LangSmith for tracing.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What does the pipe operator do in LangChain?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>It composes runnables into a sequence, so the output of one becomes the input of the next, such as prompt | model | parser. The result is itself a runnable with invoke, batch and stream.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you get structured output from a model in LangChain?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Define a Pydantic model or JSON schema and call with_structured_output on the chat model. It uses the provider&#x27;s tool or JSON mode and returns a validated object.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between LangChain and LangGraph?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>LangChain gives building blocks and quick helpers such as create_agent. LangGraph is a lower-level library for building stateful graphs with loops, branching, persistence and human-in-the-loop. LangChain&#x27;s agents run on LangGraph.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">When would you avoid LangChain?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>When the feature is one or two model calls, when you need full control and easy debugging, or when the team wants fewer dependencies. The provider SDK is then simpler.</p></div>
 </details></section><section class="qa-group" data-group="embeddings-search"><h2><a href="notes/embeddings-search.html" style="color:inherit">Embeddings and search</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an embedding, in practical terms?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>A vector produced by an embedding model so that texts with similar meaning are close together. You store vectors for your documents and find the nearest ones to a query&#x27;s vector.</p></div>
@@ -129,6 +162,39 @@
 </details><details class="qa" data-level="medium">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you evaluate a search feature?</span><span class="lvl">Medium</span></summary>
   <div class="a"><p>Build a set of real queries with known relevant documents, measure recall@k and MRR, review failures by type, and track click-through or &#x27;no result&#x27; rates once live.</p></div>
+</details></section><section class="qa-group" data-group="chunking"><h2><a href="notes/chunking.html" style="color:inherit">Chunking strategies</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why does chunking matter in RAG?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Retrieval returns chunks, not documents. If an answer is split across chunks or buried in a huge one, the retriever can&#x27;t find it and the model can&#x27;t use it, however good the prompt is.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Compare fixed-size, recursive and semantic chunking.</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Fixed-size is simplest but cuts across sentences. Recursive splits on natural boundaries like paragraphs first, a good default. Semantic splits where embeddings show a topic shift; more coherent chunks but slower and costlier to build.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is parent-child chunking?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Index small child chunks for precise matching, but when one matches, send its larger parent section to the model. You get precise retrieval and enough surrounding context to answer well.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you chunk documents that contain tables?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Extract tables separately, keep small tables whole as Markdown or HTML, split large ones by rows with the header repeated, and store a short description of each table so questions in plain language can find it.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you pick the right chunk size?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Treat it as an experiment: build a labelled question set, try a few sizes and strategies, measure retrieval recall and answer quality, and also watch cost, since bigger chunks mean more tokens per answer.</p></div>
+</details></section><section class="qa-group" data-group="vector-db"><h2><a href="notes/vector-db.html" style="color:inherit">Vector databases and metadata filtering</a></h2><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is approximate nearest neighbour search and why use it?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Finding vectors that are very likely the closest without comparing against every vector. Indexes such as HNSW or IVF make search fast at millions of vectors, at the cost of occasionally missing a true neighbour.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain HNSW at a high level.</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>A layered graph of vectors. Search starts at a sparse top layer to find the right region quickly, then moves down to denser layers to refine. It&#x27;s fast and accurate but memory hungry.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Pre-filtering or post-filtering?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Pre-filtering applies conditions first and always returns correct matches, but can be slow for very selective filters without index support. Post-filtering is fast but may return fewer than k results. Many stores now filter during the index walk.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you enforce document permissions in a vector search?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Store allowed users or groups and the tenant on every chunk, add a mandatory filter built from the signed-in user in code, keep metadata in sync with the source system and test with restricted users.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is self-query retrieval?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Using a model to split a natural-language question into a semantic search query and structured metadata filters, such as year or document type. The generated filter must be validated against allowed fields.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you choose a vector database?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>By scale, latency needs, filtering and hybrid search support, multi-tenancy, hosting and data residency rules, cost, and what the team already runs. Start simple, such as pgvector, and move when measurements say so.</p></div>
 </details></section><section class="qa-group" data-group="rag"><h2><a href="notes/rag.html" style="color:inherit">Retrieval-augmented generation</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain RAG and why teams use it.</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>Retrieval-augmented generation finds relevant passages from your own data and gives them to the model to answer from. It adds private and current knowledge without training, reduces hallucination and lets answers cite sources.</p></div>
@@ -145,9 +211,33 @@
   <summary><span class="plus" aria-hidden="true"></span><span class="q">When is RAG the wrong tool?</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>When the answer needs aggregation over structured data (use SQL or an API), when knowledge is small enough to fit in the prompt, or when the problem is about style or format rather than missing facts.</p></div>
 </details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Walk through the full architecture of a production RAG system.</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>An ingestion pipeline loads, parses, cleans, chunks, adds metadata, embeds and upserts documents incrementally. A query pipeline rewrites the question, applies permission and metadata filters, runs hybrid retrieval, reranks, assembles a token-budgeted context with ids, generates a cited answer or a refusal, applies guardrails and logs a trace for evaluation.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is HyDE?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Hypothetical Document Embeddings: the model first writes a plausible answer to the question, and you embed that answer to search, because it looks more like the stored documents than the short question does. It can raise recall but adds a model call and can mislead on very specific questions.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why use a reranker?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Vector search compares a query vector and a passage vector independently, which is fast but rough. A cross-encoder reranker reads the query and each candidate passage together and scores relevance much more accurately, so you retrieve broadly and keep only the best few.</p></div>
+</details><details class="qa" data-level="hard">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you evaluate a RAG system end to end?</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>Build a set of real questions with expected sources and answers. Measure retrieval recall@k, answer faithfulness to sources, answer relevance and citation accuracy, using code checks and an LLM judge validated against human labels.</p></div>
-</details></section><section class="qa-group" data-group="tool-calling"><h2><a href="notes/tool-calling.html" style="color:inherit">Tool calling and MCP</a></h2><details class="qa" data-level="easy">
+</details></section><section class="qa-group" data-group="multimodal-rag"><h2><a href="notes/multimodal-rag.html" style="color:inherit">RAG over PDFs with images and tables</a></h2><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you build RAG over PDFs that contain images and tables?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Parse with a layout-aware tool and OCR, convert tables to Markdown or HTML with summaries, caption images with a vision model, embed text, tables and captions with page metadata, and at answer time pass the original images or tables to a vision-capable model with citations.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What are multimodal embeddings?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Embeddings that place images and text in the same vector space, so a text query can retrieve a relevant image directly without first captioning it.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you handle scanned PDFs?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Detect pages without a text layer and run OCR, or use a document AI service or vision model to transcribe them. Check OCR quality on a sample, especially for tables and handwriting.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why caption images instead of only embedding them?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Captions turn visual content into searchable text that works with any text embedding and vector store, can include exact numbers from charts, and are easy to review. You can still send the original image at answer time.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What trade-offs come with using a vision LLM to parse every page?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>High quality on complex layouts, but higher cost and latency at volume, possible hallucinated values, and the need to check outputs. Many teams use cheaper parsers by default and a vision model only for hard pages.</p></div>
+</details></section><section class="qa-group" data-group="tool-calling"><h2><a href="notes/tool-calling.html" style="color:inherit">Tool calling</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How does tool calling work?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>You give the model tool definitions with names, descriptions and argument schemas. It returns a structured request to call one; your application validates and runs it, then sends the result back so the model can continue.</p></div>
 </details><details class="qa" data-level="medium">
@@ -162,6 +252,21 @@
 </details><details class="qa" data-level="hard">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you handle a tool that takes 30 seconds?</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>Run it asynchronously, stream progress to the user, set a timeout, return a partial or &#x27;still working&#x27; result the model can explain, and consider making it a background job with a notification.</p></div>
+</details></section><section class="qa-group" data-group="mcp"><h2><a href="notes/mcp.html" style="color:inherit">Model Context Protocol (MCP)</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What problem does MCP solve?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>It standardises how AI applications connect to tools and data. Instead of building a custom integration for every app and tool pair, a tool is wrapped once as an MCP server and any MCP-capable host can use it.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain host, client and server in MCP.</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>The host is the AI application. It creates one MCP client per connection, and each client talks to one MCP server, which exposes tools, resources and prompts.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between tools, resources and prompts?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Tools are functions the model decides to call. Resources are read-only data the application chooses to attach as context. Prompts are templates the user picks. They differ in who controls them.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">stdio or Streamable HTTP?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>stdio for local servers launched by the host as a subprocess, which is simple and keeps data on the machine. Streamable HTTP for remote or shared servers that many clients reach over the network, with authentication.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What security risks does MCP introduce?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Untrusted servers, tool poisoning through hidden instructions in descriptions, over-broad access tokens, prompt injection through returned data, and unauthenticated remote servers. Mitigate with trusted sources, least privilege, auth, review and human approval for risky actions.</p></div>
 </details></section><section class="qa-group" data-group="agents"><h2><a href="notes/agents.html" style="color:inherit">Agents and workflows</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between a workflow and an agent?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>In a workflow, your code fixes the sequence of model and tool calls. In an agent, the model chooses the next action in a loop until it decides it&#x27;s done. Workflows are more predictable; agents handle open-ended tasks.</p></div>
@@ -174,9 +279,48 @@
 </details><details class="qa" data-level="medium">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you debug an agent that gives a bad result?</span><span class="lvl">Medium</span></summary>
   <div class="a"><p>Read its trace step by step to find where it went wrong: wrong tool, bad arguments, misread result or premature stop. Fix that step&#x27;s instructions or tools, add the case to an eval set and rerun.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the ReAct pattern?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Reason and act: the model alternates between reasoning about the next step, calling a tool, and observing the result, repeating until it can answer. It grounds each step in real tool output rather than guessing.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Plan-and-execute versus ReAct?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>ReAct decides one step at a time, which adapts well but can wander. Plan-and-execute writes the whole plan first, then runs it and re-plans on failure, which is easier to review and budget but less flexible mid-task.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Describe the supervisor multi-agent pattern and its trade-offs.</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>A coordinator agent breaks work into parts and delegates to specialist agents, then combines their outputs. It keeps each agent&#x27;s prompt and tools focused, but adds latency, token cost and more places for errors to hide.</p></div>
 </details><details class="qa" data-level="hard">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Design an agent that books meetings for a team.</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>Tools to read calendars and propose times, a draft-invite tool, and a send step that requires the user&#x27;s confirmation. Respect time zones and working hours, limit steps, log actions and evaluate on real scheduling requests.</p></div>
+</details></section><section class="qa-group" data-group="langgraph"><h2><a href="notes/langgraph.html" style="color:inherit">LangGraph</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is LangGraph?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A library for building stateful agents and workflows as graphs: nodes are functions, edges define what runs next, and a shared state flows through. It adds persistence, streaming, human-in-the-loop and support for loops and branching.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What are state, nodes and edges in LangGraph?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>State is the shared data, usually a typed dictionary. Nodes are functions that read state and return updates. Edges connect nodes; conditional edges pick the next node from the state, enabling loops and routing.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How does memory work in LangGraph?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>A checkpointer saves state after each step under a thread_id. Invoking again with the same thread_id continues from the saved state. Long-term memory across threads is kept in a separate store.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you add human approval to a LangGraph agent?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Call interrupt() in the node before the risky action. The graph pauses and saves state; your app shows the request, then resumes with Command(resume=answer) using the same thread_id.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">When would you use a multi-agent design?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>When one agent&#x27;s prompt and tool list get too large or the task splits into clearly different skills, such as research, writing and review. Measure against a single agent first, since multi-agent systems cost more and are harder to debug.</p></div>
+</details></section><section class="qa-group" data-group="a2a"><h2><a href="notes/a2a.html" style="color:inherit">Agent2Agent protocol (A2A)</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the A2A protocol?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An open standard for independent AI agents to discover each other and collaborate. Agents publish Agent Cards, exchange messages and tasks, and return artifacts, without exposing their internal prompts, tools or memory.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How is A2A different from MCP?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>MCP connects an agent or AI app to tools, data and prompts. A2A connects agents to other agents as peers that can take on whole tasks. They are complementary: an agent can use MCP for its tools and A2A to delegate to other agents.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an Agent Card?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A JSON document an A2A agent publishes, usually at a well-known URL, describing its identity, skills, endpoint, capabilities such as streaming, and required authentication, so other agents can discover and call it.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How does A2A handle long-running tasks?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Tasks have a lifecycle with states. Clients can stream status and artifact updates, poll the task, or register a webhook for push notifications, and the agent can pause in an input-required state to ask for more information.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What security issues come with agent-to-agent communication?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Spoofed or over-claiming Agent Cards, weak authentication, prompt injection carried in messages and artifacts, data leaking to agents that shouldn&#x27;t see it, and hard-to-trace chains of delegation. Use strong auth, allow-lists, input checks and end-to-end tracing.</p></div>
 </details></section><section class="qa-group" data-group="evals"><h2><a href="notes/evals.html" style="color:inherit">Evals</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What is an eval in an LLM application?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>A repeatable test that runs your feature on a set of inputs and scores the outputs with code checks, reference answers or a rubric-based judge, so you can compare versions and catch regressions.</p></div>
@@ -192,6 +336,21 @@
 </details><details class="qa" data-level="medium">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What would you track after launch?</span><span class="lvl">Medium</span></summary>
   <div class="a"><p>Explicit feedback, edits and retries, task completion, escalation to humans, latency, cost per request, error and refusal rates, and a sampled human review of quality.</p></div>
+</details></section><section class="qa-group" data-group="rag-evals"><h2><a href="notes/rag-evals.html" style="color:inherit">RAG evals</a></h2><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you evaluate a RAG system?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Separately score retrieval (recall@k, context precision, context recall) and generation (faithfulness, answer relevancy, correctness, citation accuracy) on a labelled question set, then track the same metrics on sampled live traffic.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is faithfulness in RAG evaluation?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Whether every claim in the answer is supported by the retrieved context. Low faithfulness means the model added information the sources don&#x27;t contain, which is a hallucination.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Context precision versus context recall?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Context precision asks whether the retrieved passages are relevant and well ranked. Context recall asks whether they contain all the information needed for the reference answer. Low recall means missing information; low precision means noise.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is RAGAS?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>An open-source library for evaluating RAG pipelines with metrics such as context precision, context recall, faithfulness and response relevancy, mostly computed with an LLM judge.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Faithfulness is high but users say answers are wrong. What&#x27;s happening?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>The model is faithfully repeating the wrong or outdated context. Retrieval is finding the wrong passages, or the documents themselves are wrong. Check context recall and precision and the source data, not the prompt.</p></div>
 </details></section><section class="qa-group" data-group="guardrails"><h2><a href="notes/guardrails.html" style="color:inherit">Guardrails and safety</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">What is prompt injection?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>An attack where text the model processes, such as a web page or document, contains instructions that override or subvert the developer&#x27;s intent, for example to leak data or misuse tools.</p></div>
@@ -204,6 +363,9 @@
 </details><details class="qa" data-level="medium">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you handle personal data in an LLM feature?</span><span class="lvl">Medium</span></summary>
   <div class="a"><p>Collect only what&#x27;s needed, mask or remove PII before logging, check provider data-retention terms, restrict who can view traces, set retention limits and honour deletion requests.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Which guardrail tools have you used, and how do they differ?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Bedrock Guardrails is a managed AWS service with content, topic, PII and grounding checks. NeMo Guardrails is an open-source framework for scripted conversational rails. Guardrails AI is a validator library for model outputs. Llama Guard is a safety classifier model. Teams often combine a managed service with code-level checks.</p></div>
 </details><details class="qa" data-level="hard">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">Design guardrails for an assistant that can issue refunds.</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>Limit refund amounts by policy in code, verify the order belongs to the user, require confirmation for every refund, escalate above a threshold to a human, log each decision and red-team it with injection attempts.</p></div>
@@ -222,6 +384,36 @@
 </details><details class="qa" data-level="hard">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you roll out a new model version safely?</span><span class="lvl">Hard</span></summary>
   <div class="a"><p>Run the eval suite, compare cost and latency, release to a small share of traffic behind a flag, monitor quality signals and errors, then expand or roll back quickly.</p></div>
+</details></section><section class="qa-group" data-group="token-optimisation"><h2><a href="notes/token-optimisation.html" style="color:inherit">Token optimisation</a></h2><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you reduce the cost of an LLM feature?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Measure token use per feature, then trim context (fewer chunks, summarised history, smaller tool outputs), use prompt caching for static prefixes, cap output length, route easy requests to smaller models, batch offline jobs and cache repeated answers, checking evals after each change.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is prompt caching and how do you benefit from it?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Providers store the processed form of a repeated prompt prefix and bill it at a lower rate on later calls, which also lowers latency. Keep static content like system prompts and tool definitions at the start and unchanged.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why do input and output tokens matter differently?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>They are priced separately, and output tokens usually cost several times more and are generated one at a time, so they drive latency. Long outputs hurt both cost and speed.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is model routing?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Choosing which model handles a request based on its difficulty or type, so cheap small models handle most traffic and expensive models handle only what needs them.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What risks come with semantic caching?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Returning an answer to a similar but different question, serving stale answers after data changes, and leaking one user&#x27;s answer to another. Use high similarity thresholds, scope caches per user or tenant, and expire entries.</p></div>
+</details></section><section class="qa-group" data-group="bedrock"><h2><a href="notes/bedrock.html" style="color:inherit">Amazon Bedrock</a></h2><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is Amazon Bedrock?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>A managed AWS service that offers many foundation models through one API, plus Knowledge Bases for RAG, Agents and AgentCore, Guardrails, evaluations and batch inference, with data kept in your AWS account and controlled by IAM.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the Converse API?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Bedrock&#x27;s unified chat API. The same request format of messages, system prompt and inference settings works across models, with support for tools, images and streaming through converse_stream.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do Bedrock Knowledge Bases work?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>You point them at data sources such as S3. Bedrock parses, chunks and embeds the documents and stores vectors in a store such as OpenSearch Serverless. At query time retrieve returns passages, and retrieve_and_generate returns an answer with citations.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What can Bedrock Guardrails do?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Filter harmful content, block denied topics, filter words, detect and mask PII, and check whether an answer is grounded in the source and relevant to the query. They attach to model calls, knowledge bases and agents, or run standalone through ApplyGuardrail.</p></div>
+</details><details class="qa" data-level="hard">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Bedrock or calling a model provider&#x27;s API directly?</span><span class="lvl">Hard</span></summary>
+  <div class="a"><p>Bedrock suits teams already on AWS that need data to stay in their account and region, IAM and audit logging, one bill and access to several models. A direct API can give earlier access to new features or models. Compare model availability, features and price.</p></div>
 </details></section><section class="qa-group" data-group="ai-product"><h2><a href="notes/ai-product.html" style="color:inherit">Designing AI products</a></h2><details class="qa" data-level="easy">
   <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you decide whether a feature should use an LLM?</span><span class="lvl">Easy</span></summary>
   <div class="a"><p>Check whether the task involves language or fuzzy judgement, whether occasional errors are acceptable or reviewable, whether a simpler rule would work, and whether the value outweighs cost and latency.</p></div>
@@ -261,7 +453,7 @@
     <span><a href="roadmap.html">Roadmap</a> &nbsp; <a href="../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
   </div>
 </footer>
-<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
 <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

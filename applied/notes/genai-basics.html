@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generative AI and choosing models | AI Engineer Course</title>
+<meta name="description" content="What generative AI is, how LLMs produce text at a high level, and how to pick models for answering and for embeddings.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Generative AI and choosing models | AI Engineer Course">
+<meta property="og:description" content="What generative AI is, how LLMs produce text at a high level, and how to pick models for answering and for embeddings.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#models">How LLMs behave</a></nav>
+    <h1>Generative AI and choosing models</h1>
+    <p class="lede">What generative AI is, how LLMs produce text at a high level, and how to pick models for answering and for embeddings.</p>
+    <div class="facts"><span><b>8 hours</b> of study</span><span><b>0</b> videos</span><span><b>6</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="genai-basics" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Every applied AI decision starts with a model choice. Knowing the families, their trade-offs and which model does which job keeps you from overpaying or under-delivering.</p></div>
+      <section><h2 id="what-generative-ai-means">What generative AI means</h2><p>Generative AI is software that produces new content (text, code, images, audio or video) from a prompt. As an applied engineer you use these models through APIs; you don&#x27;t build or train them.</p>
+<ul><li><strong>Large language models (LLMs)</strong> generate text and code, and many now accept images, audio and files as input.</li><li><strong>Image and video models</strong> generate pictures from text. Most use a technique called diffusion: start from noise and refine it step by step towards an image that matches the prompt.</li><li><strong>Embedding models</strong> don&#x27;t generate content. They turn text or images into vectors for search, which is the backbone of RAG.</li><li><strong>Speech models</strong> turn speech into text and text into speech.</li></ul></section><section><h2 id="how-an-llm-produces-an-answer">How an LLM produces an answer</h2><p>An LLM is a transformer: a model that reads the whole prompt as tokens and uses <strong>attention</strong> to decide which earlier tokens matter for the next one. It then predicts the next token, appends it, and repeats until it stops.</p>
+<ol><li><strong>Pre-training</strong>: the provider trains it on a huge amount of text to predict the next token.</li><li><strong>Instruction tuning and feedback</strong>: the provider teaches it to follow instructions and be helpful and safe.</li><li><strong>Your app</strong>: you steer it with prompts, context, tools and output schemas. That is the applied engineer&#x27;s job.</li></ol>
+<div class="tip"><p>Because the model predicts likely text rather than looking facts up, it can sound confident and still be wrong. Grounding with RAG and tools is how you fix that.</p></div></section><section><h2 id="model-families-you-will-meet">Model families you will meet</h2><ul><li><strong>Closed, API-only</strong>: OpenAI GPT models, Anthropic Claude, Google Gemini, Amazon Nova. Strong quality, no servers to run, data goes to the provider under their terms.</li><li><strong>Open-weight</strong>: Meta Llama, Mistral, Qwen, DeepSeek, Google Gemma. You can host them yourself or use them through a cloud service such as Amazon Bedrock.</li><li><strong>Sizes within a family</strong>: most providers ship a large, a medium and a small model. Small ones are faster and much cheaper.</li><li><strong>Reasoning models</strong>: spend extra tokens thinking before answering. Better on hard multi-step problems, slower and pricier on easy ones.</li></ul>
+<p>Model names and versions change every few months, so check each provider&#x27;s current model list rather than memorising names.</p></section><section><h2 id="models-for-answering-a-query">Models for answering a query</h2><ul><li>Start with a mid-sized model from a major provider and measure it on your eval set.</li><li>Route easy, high-volume work (classification, extraction, short rewrites) to a small model.</li><li>Use a large or reasoning model only where your evals show it&#x27;s needed.</li><li>Check context window size, latency, price per million input and output tokens, data residency and whether it supports tools, JSON output and images.</li></ul></section><section><h2 id="models-for-embeddings">Models for embeddings</h2><ul><li><strong>Hosted</strong>: OpenAI <code>text-embedding-3-small</code> and <code>text-embedding-3-large</code>, Cohere Embed, Amazon Titan Text Embeddings, Google&#x27;s Gemini embeddings.</li><li><strong>Open</strong>: families such as BGE, E5, GTE and Nomic that you can run yourself.</li><li>Compare candidates on the public MTEB leaderboard, then on your own queries: leaderboard scores don&#x27;t always transfer to your domain or language.</li><li>Check dimensions (storage cost), maximum input length, language support and price.</li><li>Queries and documents must use the same embedding model. Changing it means re-embedding everything.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Picking the biggest model by default and paying ten times more than needed.</li><li>Choosing an embedding model from a leaderboard without testing it on your own data.</li><li>Mixing vectors from two embedding models in one index.</li><li>Hard-coding a model name everywhere so upgrades become a hunt.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Explain in two minutes how an LLM generates text, without maths.</li><li>Compare three models on cost, speed and quality for one task using your own eval set.</li><li>Pick an embedding model for a Hindi and English document set and justify it.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is generative AI?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Models that create new content such as text, code, images or audio from a prompt. LLMs generate text by predicting the next token; image models usually use diffusion. Applied engineers use them through APIs and steer them with prompts, context and tools.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain how an LLM generates a reply, at a high level.</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>The prompt is split into tokens. A transformer uses attention to weigh earlier tokens and predicts the most suitable next token, appends it and repeats until a stop condition. Settings like temperature control how much randomness goes into each choice.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How is an LLM different from a diffusion model?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>An LLM generates text one token at a time from left to right. A diffusion model generates an image by starting from random noise and refining it over many steps towards something that matches the prompt.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you choose between a large model and a small one?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Measure both on an eval set from your real task. Use the small model where it meets the quality bar, since it&#x27;s faster and cheaper, and route only the hard cases to the large one.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=genai-basics">All 6 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="llm-basics.html"><small>Previous</small><strong>How LLMs behave</strong></a><a class="next" href="prompting.html"><small>Next</small><strong>Prompting</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-generative-ai-means">What generative AI means</a></li><li><a href="#how-an-llm-produces-an-answer">How an LLM produces an answer</a></li><li><a href="#model-families-you-will-meet">Model families you will meet</a></li><li><a href="#models-for-answering-a-query">Models for answering a query</a></li><li><a href="#models-for-embeddings">Models for embeddings</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

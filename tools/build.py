@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from content.ml import roadmap as ml_roadmap, topics_a as ml_a, topics_b as ml_b, videos as ml_videos, companies as ml_companies  # noqa: E402
-from content.applied import roadmap as ap_roadmap, topics_a as ap_a, topics_b as ap_b, videos as ap_videos, companies as ap_companies  # noqa: E402
+from content.applied import roadmap as ap_roadmap, topics_a as ap_a, topics_b as ap_b, topics_c as ap_c, videos as ap_videos, companies as ap_companies  # noqa: E402
 
 SITE = "AI Engineer Course"
 DESC = "A free, focused path to becoming an AI engineer: two tracks, each with a roadmap, clear notes, interview practice and company-wise prep."
@@ -59,12 +59,12 @@ class Track:
 APPLIED = Track(
     key="applied", folder="applied", name="Applied AI engineer", short="Applied AI", storage="aec-applied-v1",
     hero=("Applied AI", "engineer."),
-    lede="Build products on top of language models: APIs, prompting, RAG, agents, evals and shipping. No model training and no heavy maths.",
-    pitch="Build real products with language models. APIs, RAG, agents, evals and deployment.",
+    lede="Build products on top of language models: APIs, prompting, LangChain, RAG, agents with LangGraph, MCP and A2A, evals, guardrails and shipping on AWS Bedrock. No model training and no heavy maths.",
+    pitch="Build real products with language models. RAG, agents, MCP, evals, guardrails and Bedrock.",
     who=["You want to build AI features and products, not train models.",
          "You already write code, or are happy to learn Python and web APIs first.",
          "Job titles: applied AI engineer, GenAI engineer, AI product engineer, LLM engineer."],
-    roadmap=ap_roadmap, topics=ap_a.TOPICS_A + ap_b.TOPICS_B, videos=ap_videos, companies=ap_companies,
+    roadmap=ap_roadmap, topics=ap_a.TOPICS_A + ap_b.TOPICS_B + ap_c.TOPICS_C, videos=ap_videos, companies=ap_companies,
     interview_lede="asked in applied AI and GenAI engineering interviews",
     path_copy="Eight stages, in order, with no model training anywhere. Each one ends with a small project you can put on GitHub. Tick modules off on the roadmap and this line fills in.",
 )

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vector databases and metadata filtering | AI Engineer Course</title>
+<meta name="description" content="Store and search millions of embeddings quickly, and filter them by metadata and permissions.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Vector databases and metadata filtering | AI Engineer Course">
+<meta property="og:description" content="Store and search millions of embeddings quickly, and filter them by metadata and permissions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#retrieval">Search and RAG</a></nav>
+    <h1>Vector databases and metadata filtering</h1>
+    <p class="lede">Store and search millions of embeddings quickly, and filter them by metadata and permissions.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>1</b> video</span><span><b>6</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="vector-db" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Once you have more than a few thousand chunks you need an index and filters. Interviewers expect you to compare options and explain how filtering works.</p></div>
+      <section><h2 id="what-a-vector-database-does">What a vector database does</h2><p>It stores vectors with an id and metadata, and answers &#x27;find the k nearest vectors to this one&#x27; fast. Comparing against every vector is exact but slow at scale, so databases use <strong>approximate nearest neighbour (ANN)</strong> indexes that trade a little recall for a lot of speed.</p>
+<ul><li><strong>Similarity</strong>: cosine similarity or dot product for most text embeddings; use whatever the embedding model&#x27;s docs recommend.</li><li><strong>HNSW</strong>: a layered graph you walk from coarse to fine. Fast and accurate; uses more memory. The most common default.</li><li><strong>IVF</strong>: groups vectors into clusters and searches only the nearest clusters. Lower memory; tune how many clusters to probe.</li><li><strong>Quantisation</strong>: stores compressed vectors to save memory, at some cost to recall.</li></ul></section><section><h2 id="choosing-a-store">Choosing a store</h2><ul><li><strong>pgvector (Postgres)</strong>: vectors next to your existing data, with SQL filters and transactions. Great up to millions of vectors if you already run Postgres.</li><li><strong>Pinecone</strong>: fully managed and serverless; little to operate.</li><li><strong>Qdrant, Weaviate, Milvus</strong>: open-source, self-host or managed cloud; strong filtering and hybrid search.</li><li><strong>Chroma</strong>: easy local development and prototypes.</li><li><strong>OpenSearch or Elasticsearch</strong>: keyword and vector search in one engine; Amazon OpenSearch Serverless is a common Bedrock Knowledge Bases backend.</li><li><strong>Cloud search services</strong>: Azure AI Search, Vertex AI Vector Search, MongoDB Atlas Vector Search.</li></ul>
+<p>Decide on: scale, filtering needs, hybrid search, multi-tenancy, where data must live, cost and what your team already operates.</p></section><section><h2 id="metadata-filtering">Metadata filtering</h2><p>Filters narrow the search to chunks that match conditions such as <code>department = &#x27;HR&#x27;</code>, <code>year &gt;= 2025</code> or <code>doc_type = &#x27;policy&#x27;</code>.</p>
+<ul><li><strong>Pre-filtering</strong>: apply the filter first, then search among matches. Always correct; can be slow if the filter is very selective and the index isn&#x27;t built for it.</li><li><strong>Post-filtering</strong>: search first, then drop results that don&#x27;t match. Fast, but can return fewer than k results, or none.</li><li><strong>Filtered ANN</strong>: modern stores apply filters while walking the index, giving the best of both. Check your store&#x27;s docs.</li></ul>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">results = index.query(
+    vector=embed(question),
+    top_k=8,
+    filter={&quot;tenant_id&quot;: user.tenant_id,
+            &quot;allowed_groups&quot;: {&quot;$in&quot;: user.groups},
+            &quot;year&quot;: {&quot;$gte&quot;: 2025}},
+)</code></pre></div></section><section><h2 id="self-query-filters-from-the-question">Self-query: filters from the question</h2><p>Users write &#x27;What did the 2025 travel policy say about hotels?&#x27;. A model call can turn that into a search text (&#x27;hotel rules&#x27;) plus a filter (<code>doc_type = policy</code>, <code>year = 2025</code>). Validate the generated filter against an allowed list of fields and values before running it.</p></section><section><h2 id="permissions-and-multi-tenancy">Permissions and multi-tenancy</h2><ul><li>Store access rights on every chunk and always add the user&#x27;s filter in code, never from the model.</li><li>Separate tenants with namespaces, collections or a mandatory tenant filter.</li><li>When access changes in the source system, update the metadata quickly.</li></ul>
+<div class="tip"><p>Test permissions with a user who should see nothing, and check that they really get nothing.</p></div></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Post-filtering a selective filter and getting empty results.</li><li>Letting the model write raw filter expressions without validation.</li><li>Forgetting to update metadata when permissions change.</li><li>Picking a new database when pgvector on the existing Postgres would do.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Explain HNSW and IVF in plain words.</li><li>Compare pgvector and a managed vector database for a given scale.</li><li>Implement a permission filter and prove a user can&#x27;t retrieve another team&#x27;s chunks.</li><li>Build a self-query step with validated filters.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">10 videos</span></span>
+  <span><span class="video-title">RAG Playlist</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is approximate nearest neighbour search and why use it?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Finding vectors that are very likely the closest without comparing against every vector. Indexes such as HNSW or IVF make search fast at millions of vectors, at the cost of occasionally missing a true neighbour.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain HNSW at a high level.</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>A layered graph of vectors. Search starts at a sparse top layer to find the right region quickly, then moves down to denser layers to refine. It&#x27;s fast and accurate but memory hungry.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Pre-filtering or post-filtering?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Pre-filtering applies conditions first and always returns correct matches, but can be slow for very selective filters without index support. Post-filtering is fast but may return fewer than k results. Many stores now filter during the index walk.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you enforce document permissions in a vector search?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Store allowed users or groups and the tenant on every chunk, add a mandatory filter built from the signed-in user in code, keep metadata in sync with the source system and test with restricted users.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=vector-db">All 6 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="chunking.html"><small>Previous</small><strong>Chunking strategies</strong></a><a class="next" href="rag.html"><small>Next</small><strong>Retrieval-augmented generation</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-a-vector-database-does">What a vector database does</a></li><li><a href="#choosing-a-store">Choosing a store</a></li><li><a href="#metadata-filtering">Metadata filtering</a></li><li><a href="#self-query-filters-from-the-question">Self-query: filters from the question</a></li><li><a href="#permissions-and-multi-tenancy">Permissions and multi-tenancy</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

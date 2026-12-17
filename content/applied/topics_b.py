@@ -2,7 +2,7 @@
 
 TOPICS_B = [
     dict(
-        slug="tool-calling", title="Tool calling and MCP", stage="agents", hours=10,
+        slug="tool-calling", title="Tool calling", stage="agents", hours=10,
         summary="Let a model ask your code to look things up or take actions, in a controlled way.",
         why="Tool calling turns a chatbot into a product feature: it can check an order, query a database or create a ticket, using code you wrote and permissions you control.",
         sections=[
@@ -27,9 +27,15 @@ TOPICS_B = [
                     "Ask the user to confirm anything that sends, pays, deletes or can't be undone.",
                 ]),
             ]),
-            ("Model Context Protocol", [
-                "MCP is an open protocol for connecting AI apps to tools and data. An MCP **server** exposes tools, resources and prompts; an MCP **client** inside the AI app discovers and calls them. Write a server once and any MCP-capable app can use it.",
-                "Treat third-party MCP servers like any dependency: check who publishes them, what they can access and what data they send out.",
+            ("Sharing tools with MCP", [
+                "When tools should be reused across several AI apps, expose them through an MCP server instead of wiring them into each app. The **Model Context Protocol (MCP)** note covers servers, transports and security.",
+            ]),
+            ("Parallel calls and tool choice", [
+                ("ul", [
+                    "Models can request several tool calls in one turn; run independent ones at the same time.",
+                    "You can force a specific tool, require some tool, or let the model decide, through the API's tool choice setting.",
+                    "Keep the number of tools small per request; route to a subset when you have dozens.",
+                ]),
             ]),
         ],
         pitfalls=[
@@ -78,8 +84,30 @@ TOPICS_B = [
                     "Give the agent only the tools this task needs.",
                 ]),
             ]),
+            ("Reasoning patterns", [
+                ("ul", [
+                    "**ReAct (reason and act)**: the model alternates thinking about what to do, calling a tool and reading the result, until it can answer. Most tool-calling agents follow this loop.",
+                    "**Plan and execute**: one call writes a step-by-step plan, then steps run one by one, re-planning if a step fails. Good for longer tasks and easier to show to a user for approval.",
+                    "**Reflection**: the agent reviews its own draft or result against criteria and fixes it before finishing.",
+                    "**Routing**: a cheap first call decides which specialist prompt, tool set or model handles the request.",
+                ]),
+            ]),
+            ("Multi-agent patterns", [
+                ("ul", [
+                    "**Supervisor**: one coordinator agent delegates to specialist agents (research, writing, review) and merges results.",
+                    "**Handoff**: agents pass the conversation to each other, like a support bot handing billing questions to a billing agent.",
+                    "**Hierarchical**: supervisors of supervisors for large tasks.",
+                    "**Across teams**: agents owned by different teams talk through a protocol such as A2A.",
+                ]),
+                "Multi-agent systems cost more tokens and are harder to debug. Use one agent with good tools until evals show it can't cope. Frameworks: LangGraph, Google ADK, OpenAI Agents SDK, CrewAI, Amazon Bedrock Agents and AgentCore.",
+            ]),
             ("Memory", [
                 "Agents forget everything between runs unless you store it. Keep short-term state in the conversation, summarise long histories, and save durable facts in a database you can inspect and delete.",
+                ("ul", [
+                    "**Short-term**: the messages and state of the current task or thread.",
+                    "**Long-term**: user preferences and facts saved across sessions, retrieved when relevant.",
+                    "**Episodic**: summaries of past runs the agent can learn from.",
+                ]),
             ]),
         ],
         pitfalls=[
@@ -98,6 +126,9 @@ TOPICS_B = [
             ("When would you choose an agent over a workflow?", "When the steps can't be known in advance and vary a lot between requests, and the value justifies extra cost, latency and risk. Otherwise a workflow is simpler to test and run.", "Medium"),
             ("How do you stop an agent from running forever?", "Set limits on steps, time and tokens or spend, detect repeated identical actions, give it a clear finish condition, and return a helpful message when a limit is hit.", "Easy"),
             ("How do you debug an agent that gives a bad result?", "Read its trace step by step to find where it went wrong: wrong tool, bad arguments, misread result or premature stop. Fix that step's instructions or tools, add the case to an eval set and rerun.", "Medium"),
+            ("What is the ReAct pattern?", "Reason and act: the model alternates between reasoning about the next step, calling a tool, and observing the result, repeating until it can answer. It grounds each step in real tool output rather than guessing.", "Easy"),
+            ("Plan-and-execute versus ReAct?", "ReAct decides one step at a time, which adapts well but can wander. Plan-and-execute writes the whole plan first, then runs it and re-plans on failure, which is easier to review and budget but less flexible mid-task.", "Medium"),
+            ("Describe the supervisor multi-agent pattern and its trade-offs.", "A coordinator agent breaks work into parts and delegates to specialist agents, then combines their outputs. It keeps each agent's prompt and tools focused, but adds latency, token cost and more places for errors to hide.", "Hard"),
             ("Design an agent that books meetings for a team.", "Tools to read calendars and propose times, a draft-invite tool, and a send step that requires the user's confirmation. Respect time zones and working hours, limit steps, log actions and evaluate on real scheduling requests.", "Hard"),
         ],
     ),
@@ -169,6 +200,17 @@ TOPICS_B = [
                     "Use a small, fast classifier or model call for these checks.",
                 ]),
             ]),
+            ("Guardrail tools", [
+                ("ul", [
+                    "**Amazon Bedrock Guardrails**: content filters, denied topics, word filters, PII detection and masking, and contextual grounding checks; works with Bedrock models and, through the ApplyGuardrail API, with any text.",
+                    "**NVIDIA NeMo Guardrails**: open-source toolkit for programmable rails around a conversation, such as allowed topics, input and output checks and fact-checking flows.",
+                    "**Guardrails AI**: open-source Python library of validators (PII, toxicity, JSON schema, competitor mentions and more) that check and fix model output.",
+                    "**Llama Guard** and similar safety models: classify prompts and responses against a safety policy; run them as a fast check before and after the main model.",
+                    "**Provider moderation endpoints** and **Azure AI Content Safety** for harmful-content detection, and **Microsoft Presidio** for PII.",
+                ]),
+                ("code", "python", "def guarded_answer(user, text):\n    if injection_or_unsafe(text):            # input rail\n        return REFUSAL\n    reply = llm(build_prompt(text))\n    reply = mask_pii(reply)                  # output rail\n    if not grounded(reply, sources):         # grounding check\n        return \"I couldn't find that in our documents.\"\n    return reply"),
+                ("tip", "Guardrails reduce risk; they don't replace permission checks in your own code."),
+            ]),
             ("Designing for being wrong", [
                 "Show sources, let users edit or undo, make it easy to reach a person, and avoid automating decisions that seriously affect people without review.",
             ]),
@@ -192,6 +234,7 @@ TOPICS_B = [
             ("How do you defend against prompt injection?", "Assume it can happen and limit impact: least-privilege tools, permission checks in code, confirmation for consequential actions, separating untrusted content, output filtering and monitoring. Prompt wording alone isn't enough.", "Medium"),
             ("What is the difference between direct and indirect prompt injection?", "Direct injection comes from the user typing instructions. Indirect injection is hidden in content the model reads on the user's behalf, like an email or web page, which makes it harder to spot.", "Medium"),
             ("How would you handle personal data in an LLM feature?", "Collect only what's needed, mask or remove PII before logging, check provider data-retention terms, restrict who can view traces, set retention limits and honour deletion requests.", "Medium"),
+            ("Which guardrail tools have you used, and how do they differ?", "Bedrock Guardrails is a managed AWS service with content, topic, PII and grounding checks. NeMo Guardrails is an open-source framework for scripted conversational rails. Guardrails AI is a validator library for model outputs. Llama Guard is a safety classifier model. Teams often combine a managed service with code-level checks.", "Medium"),
             ("Design guardrails for an assistant that can issue refunds.", "Limit refund amounts by policy in code, verify the order belongs to the user, require confirmation for every refund, escalate above a threshold to a human, log each decision and red-team it with injection attempts.", "Hard"),
         ],
     ),

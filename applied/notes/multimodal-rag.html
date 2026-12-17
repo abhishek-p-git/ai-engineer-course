@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG over PDFs with images and tables | AI Engineer Course</title>
+<meta name="description" content="Answer questions from real PDFs that contain scanned pages, tables, charts and diagrams.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="RAG over PDFs with images and tables | AI Engineer Course">
+<meta property="og:description" content="Answer questions from real PDFs that contain scanned pages, tables, charts and diagrams.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#retrieval">Search and RAG</a></nav>
+    <h1>RAG over PDFs with images and tables</h1>
+    <p class="lede">Answer questions from real PDFs that contain scanned pages, tables, charts and diagrams.</p>
+    <div class="facts"><span><b>10 hours</b> of study</span><span><b>0</b> videos</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="multimodal-rag" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Company documents are rarely clean text. Invoices, manuals, reports and slide decks hide answers in tables and pictures, and a text-only pipeline silently misses them.</p></div>
+      <section><h2 id="why-plain-text-extraction-fails">Why plain text extraction fails</h2><ul><li>Scanned pages have no text layer, so extraction returns nothing.</li><li>Tables come out as jumbled lines with columns mixed together.</li><li>Charts and diagrams carry the answer but have no text at all.</li><li>Multi-column layouts, headers and footers get interleaved.</li></ul></section><section><h2 id="step-1-parse-the-layout">Step 1: parse the layout</h2><p>Use a layout-aware parser that returns text blocks, headings, tables and images with their positions and page numbers.</p>
+<ul><li><strong>Open source</strong>: Docling, Unstructured, PyMuPDF for text and images.</li><li><strong>Managed services</strong>: Amazon Textract, Azure AI Document Intelligence, Google Document AI, LlamaParse.</li><li><strong>OCR</strong> for scanned pages; most of the above include it.</li><li><strong>A vision-capable LLM</strong> can also read a page image and return Markdown. Good quality, but check cost on large volumes.</li></ul></section><section><h2 id="step-2-handle-each-content-type">Step 2: handle each content type</h2><ul><li><strong>Text</strong>: chunk by headings as usual, keeping page numbers.</li><li><strong>Tables</strong>: convert to Markdown or HTML, keep them whole or split by rows with headers, and write a one-line summary of what the table shows.</li><li><strong>Images and charts</strong>: send each to a vision model to write a detailed caption (&#x27;Bar chart of monthly sales in 2025; March is highest at 4.2 crore&#x27;). Embed the caption, and store a link to the original image.</li></ul></section><section><h2 id="step-3-choose-an-indexing-approach">Step 3: choose an indexing approach</h2><ol><li><strong>Everything as text</strong>: captions and table summaries are embedded like other chunks. Simple, works with any vector store, and the most common choice.</li><li><strong>Multimodal embeddings</strong>: models such as Amazon Titan Multimodal Embeddings or Cohere&#x27;s multimodal embed put images and text in the same vector space, so a text query can find an image directly.</li><li><strong>Page images</strong>: embed whole page screenshots with a vision retrieval model (ColPali-style) and skip parsing. Strong on visually rich documents; heavier to store and serve.</li></ol></section><section><h2 id="step-4-answer-with-the-original">Step 4: answer with the original</h2><p>When a caption or table matches, send the model the original image or table, not just the caption, using a vision-capable model. Cite the page number so users can check.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">hits = search(question, k=6, filter=user_filter)
+content = [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: f&quot;Question: {question}&quot;}]
+for h in hits:
+    if h.meta[&quot;kind&quot;] == &quot;image&quot;:
+        content.append(image_block(load_image(h.meta[&quot;image_path&quot;])))
+    content.append({&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: f&quot;[p.{h.meta[&#x27;page&#x27;]}] {h.text}&quot;})
+answer = vision_llm(system=GROUNDED_ANSWER_RULES, content=content)</code></pre></div></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Assuming every PDF has a text layer.</li><li>Flattening tables into a stream of numbers.</li><li>Short captions like &#x27;a chart&#x27; that carry no searchable facts.</li><li>Not keeping page numbers, so answers can&#x27;t be checked.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build RAG over a PDF with a table and a chart, and answer a question only the chart can answer.</li><li>Compare text-only extraction with layout-aware parsing on five tricky pages.</li><li>Explain three ways to index images for retrieval.</li></ul></section>
+      
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you build RAG over PDFs that contain images and tables?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Parse with a layout-aware tool and OCR, convert tables to Markdown or HTML with summaries, caption images with a vision model, embed text, tables and captions with page metadata, and at answer time pass the original images or tables to a vision-capable model with citations.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What are multimodal embeddings?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Embeddings that place images and text in the same vector space, so a text query can retrieve a relevant image directly without first captioning it.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How do you handle scanned PDFs?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Detect pages without a text layer and run OCR, or use a document AI service or vision model to transcribe them. Check OCR quality on a sample, especially for tables and handwriting.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why caption images instead of only embedding them?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Captions turn visual content into searchable text that works with any text embedding and vector store, can include exact numbers from charts, and are easy to review. You can still send the original image at answer time.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=multimodal-rag">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="rag.html"><small>Previous</small><strong>Retrieval-augmented generation</strong></a><a class="next" href="tool-calling.html"><small>Next</small><strong>Tool calling</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#why-plain-text-extraction-fails">Why plain text extraction fails</a></li><li><a href="#step-1-parse-the-layout">Step 1: parse the layout</a></li><li><a href="#step-2-handle-each-content-type">Step 2: handle each content type</a></li><li><a href="#step-3-choose-an-indexing-approach">Step 3: choose an indexing approach</a></li><li><a href="#step-4-answer-with-the-original">Step 4: answer with the original</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

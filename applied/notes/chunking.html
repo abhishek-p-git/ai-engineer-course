@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chunking strategies | AI Engineer Course</title>
+<meta name="description" content="Split documents into pieces that are easy to find and still make sense on their own.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Chunking strategies | AI Engineer Course">
+<meta property="og:description" content="Split documents into pieces that are easy to find and still make sense on their own.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#retrieval">Search and RAG</a></nav>
+    <h1>Chunking strategies</h1>
+    <p class="lede">Split documents into pieces that are easy to find and still make sense on their own.</p>
+    <div class="facts"><span><b>6 hours</b> of study</span><span><b>1</b> video</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="chunking" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>Chunking decides what your retriever can find. Bad chunks are the most common silent cause of poor RAG answers.</p></div>
+      <section><h2 id="what-makes-a-good-chunk">What makes a good chunk</h2><ul><li>Covers one idea, so its embedding is clear.</li><li>Makes sense on its own, or carries enough context to.</li><li>Small enough to be specific, big enough to contain the answer.</li><li>Keeps metadata: document title, section heading, page, date, owner and access rights.</li></ul></section><section><h2 id="the-main-strategies">The main strategies</h2><ul><li><strong>Fixed size with overlap</strong>: every N tokens, overlapping by 10 to 20 percent. Simple baseline; can cut sentences and tables in half.</li><li><strong>Recursive</strong>: try to split on paragraphs, then lines, then sentences, then words until pieces fit. A strong default for plain text.</li><li><strong>Structure-aware</strong>: split on the document&#x27;s own structure: Markdown or HTML headings, PDF sections, code functions, rows of a table. Usually the best for real documents.</li><li><strong>Semantic</strong>: embed sentences and start a new chunk where the meaning shifts. Good for long, unstructured text; slower to build.</li><li><strong>Parent-child (small to big)</strong>: search over small chunks for precision, then send the larger parent section to the model for context.</li><li><strong>Sentence window</strong>: retrieve one sentence, send it with a few neighbours on each side.</li></ul></section><section><h2 id="adding-context-to-chunks">Adding context to chunks</h2><p>A chunk like &#x27;Revenue grew 3% over the previous quarter&#x27; is useless without knowing the company and the quarter. Prepend the document title and heading path to each chunk, or use a model to write one sentence of context per chunk before embedding. This is sometimes called contextual retrieval and often improves recall noticeably.</p>
+<div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python">def contextual_chunk(doc, section, text):
+    header = f&quot;{doc.title} &gt; {&#x27; &gt; &#x27;.join(section.path)}&quot;
+    return {&quot;text&quot;: f&quot;{header}\n\n{text}&quot;, &quot;meta&quot;: {&quot;doc_id&quot;: doc.id, &quot;page&quot;: section.page,
+            &quot;acl&quot;: doc.allowed_groups, &quot;updated&quot;: doc.updated_at}}</code></pre></div></section><section><h2 id="special-content">Special content</h2><ul><li><strong>Tables</strong>: keep each table whole, or split by rows while repeating the header row in every chunk.</li><li><strong>Code</strong>: split by function or class, never mid-function.</li><li><strong>FAQs</strong>: one question and its answer per chunk.</li><li><strong>Slides and short pages</strong>: one page per chunk.</li></ul></section><section><h2 id="choosing-and-tuning">Choosing and tuning</h2><p>Start with structure-aware splitting at a few hundred tokens with small overlap. Then build 30 to 50 real questions with known answer locations and measure recall@k for two or three chunk sizes and strategies. Pick by measurement, not by blog post.</p>
+<div class="tip"><p>Store chunk size and strategy as config and version your index, so you can compare and roll back.</p></div></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>One fixed size for every document type.</li><li>Splitting tables and code blocks in the middle.</li><li>Dropping headings and titles, so chunks lose their meaning.</li><li>Huge overlap that fills the index with near-duplicates.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Chunk the same document set three ways and compare recall@5.</li><li>Implement parent-child retrieval.</li><li>Explain how you would chunk a PDF with tables and a code repository.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/playlist?list=PLKnIA16_Rmva0dRLWEHLznSHKbFD_RJfX" target="_blank" rel="noopener">
+  <span class="thumb thumb-list"><span class="list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 9.5h10M3 14h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 12v6l4.5-3z" fill="currentColor"/></svg></span><span class="list-count">10 videos</span></span>
+  <span><span class="video-title">RAG Playlist</span>
+  <span class="video-meta"><span>CampusX</span><span class="tag">Playlist</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Why does chunking matter in RAG?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>Retrieval returns chunks, not documents. If an answer is split across chunks or buried in a huge one, the retriever can&#x27;t find it and the model can&#x27;t use it, however good the prompt is.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Compare fixed-size, recursive and semantic chunking.</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Fixed-size is simplest but cuts across sentences. Recursive splits on natural boundaries like paragraphs first, a good default. Semantic splits where embeddings show a topic shift; more coherent chunks but slower and costlier to build.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is parent-child chunking?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Index small child chunks for precise matching, but when one matches, send its larger parent section to the model. You get precise retrieval and enough surrounding context to answer well.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">How would you chunk documents that contain tables?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Extract tables separately, keep small tables whole as Markdown or HTML, split large ones by rows with the header repeated, and store a short description of each table so questions in plain language can find it.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=chunking">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="embeddings-search.html"><small>Previous</small><strong>Embeddings and search</strong></a><a class="next" href="vector-db.html"><small>Next</small><strong>Vector databases and metadata filtering</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-makes-a-good-chunk">What makes a good chunk</a></li><li><a href="#the-main-strategies">The main strategies</a></li><li><a href="#adding-context-to-chunks">Adding context to chunks</a></li><li><a href="#special-content">Special content</a></li><li><a href="#choosing-and-tuning">Choosing and tuning</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

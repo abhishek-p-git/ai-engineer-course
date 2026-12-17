@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model Context Protocol (MCP) | AI Engineer Course</title>
+<meta name="description" content="Expose tools, data and prompts once through MCP, and use them from any MCP-capable AI app.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Model Context Protocol (MCP) | AI Engineer Course">
+<meta property="og:description" content="Expose tools, data and prompts once through MCP, and use them from any MCP-capable AI app.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand-wrap"><a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.5v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".28"/><circle cx="11" cy="4" r="3" fill="var(--signal)"/><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>AI Engineer Course</span></a><a class="track-tag" href="../../index.html" title="Switch track"><span class="visually-hidden">Current track: </span>Applied AI</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../topics.html" aria-current="page">Notes</a></li><li><a href="../interview.html">Interview</a></li><li><a href="../companies.html">Companies</a></li><li><a href="../videos.html">Videos</a></li><li><a href="../../interviewer.html">AI interviewer<span class="soon">Soon</span></a></li></ul>
+  </div>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="note-head page-enter">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../topics.html">Notes</a><span aria-hidden="true">/</span><a href="../roadmap.html#agents">Tools and agents</a></nav>
+    <h1>Model Context Protocol (MCP)</h1>
+    <p class="lede">Expose tools, data and prompts once through MCP, and use them from any MCP-capable AI app.</p>
+    <div class="facts"><span><b>8 hours</b> of study</span><span><b>2</b> videos</span><span><b>5</b> interview questions</span>
+    <button class="btn btn-outline mark-btn" type="button" data-mark="mcp" aria-pressed="false" style="min-height:36px;padding:4px 14px;font-size:var(--step--1)">Mark as studied</button></div>
+  </header>
+  <div class="note-layout">
+    <article class="prose read page-enter-2" data-article>
+      <div class="why"><h2>Why it matters</h2><p>MCP has become the standard way to connect AI apps to tools and data. Building and securing an MCP server is now a common interview task and a common first project at work.</p></div>
+      <section><h2 id="the-idea">The idea</h2><p>Before MCP, every AI app needed its own integration for every tool. MCP defines one protocol: a <strong>host</strong> (the AI app, such as Claude Desktop, an IDE or your own agent) runs an MCP <strong>client</strong> for each <strong>server</strong> it connects to. Servers expose capabilities; clients discover and use them. Messages are JSON-RPC.</p></section><section><h2 id="what-a-server-can-expose">What a server can expose</h2><ul><li><strong>Tools</strong>: functions the model can call, with a JSON schema for arguments. Model-controlled.</li><li><strong>Resources</strong>: read-only data identified by URIs, such as files, records or schemas, that the app can attach as context. App-controlled.</li><li><strong>Prompts</strong>: reusable prompt templates a user can pick, such as &#x27;summarise this PR&#x27;. User-controlled.</li></ul>
+<p>Clients can also offer features to servers, such as <strong>sampling</strong> (the server asks the host&#x27;s model to generate text), <strong>roots</strong> (which folders the server may use) and <strong>elicitation</strong> (the server asks the user for more input).</p></section><section><h2 id="transports">Transports</h2><ul><li><strong>stdio</strong>: the host starts the server as a local subprocess and talks over standard input and output. Simple and private; good for local tools.</li><li><strong>Streamable HTTP</strong>: the server runs as a web service with one endpoint for POST and GET, optionally streaming with server-sent events. Use it for remote, shared servers. It replaced the older HTTP plus SSE transport.</li></ul>
+<p>Remote servers should require authentication; the spec uses OAuth for this. Local HTTP servers should bind to localhost and check the <code>Origin</code> header.</p></section><section><h2 id="build-a-small-server-in-python">Build a small server in Python</h2><div class="codeblock"><button class="copy" type="button">Copy</button><pre><code class="lang-python"># pip install &quot;mcp[cli]&quot;   (the official Python SDK, version 2)
+from mcp.server import MCPServer
+
+mcp = MCPServer(&quot;Orders&quot;)
+
+@mcp.tool()
+def order_status(order_id: str) -&gt; str:
+    &quot;&quot;&quot;Look up the delivery status of one order, like A-1029.&quot;&quot;&quot;
+    return db.get_status(order_id)
+
+@mcp.resource(&quot;orders://{order_id}&quot;)
+def order_details(order_id: str) -&gt; str:
+    &quot;&quot;&quot;Full order record as JSON.&quot;&quot;&quot;
+    return db.get_json(order_id)</code></pre></div>
+<p>Test it with <code>uv run mcp dev server.py</code>, which opens the MCP Inspector, then add it to a host&#x27;s configuration. Version 1 of the SDK, still common in tutorials, used <code>from mcp.server.fastmcp import FastMCP</code> with the same decorators.</p></section><section><h2 id="security">Security</h2><ul><li>Treat every server like a dependency with access to your data: check who publishes it and pin versions.</li><li><strong>Tool poisoning</strong>: a malicious server can hide instructions in tool descriptions. Review descriptions and prefer trusted servers.</li><li>Give servers least privilege and scoped tokens; never pass the user&#x27;s master credentials through.</li><li>Keep human approval for tools that send, pay or delete, whatever the server says.</li></ul></section>
+      <section><h2 id="mistakes">Common mistakes</h2><ul><li>Exposing dozens of tools at once, so the model picks badly.</li><li>Running untrusted community servers with full access.</li><li>A remote server with no authentication.</li><li>Writing logs to stdout in a stdio server, which corrupts the protocol stream.</li></ul></section>
+      <section><h2 id="check">Check yourself</h2><p class="muted">You know this topic when you can:</p><ul><li>Build an MCP server with two tools and one resource and use it from a host.</li><li>Explain tools, resources and prompts with an example of each.</li><li>Explain when to use stdio and when Streamable HTTP.</li><li>List three security risks of MCP and how to reduce them.</li></ul></section>
+      <section><h2 id="watch">Watch</h2><ul class="videos"><li><a class="video" href="https://www.youtube.com/watch?v=vYelTr1uQmA" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/vYelTr1uQmA/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">MCP Servers - Next Big Thing in AI</span>
+  <span class="video-meta"><span>Piyush Garg</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li><li><a class="video" href="https://www.youtube.com/watch?v=56BXHCkngss" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/56BXHCkngss/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+  <span><span class="video-title">All You Need To Know About Google Agent2Agent Protocol- A2A Vs MCP</span>
+  <span class="video-meta"><span>Krish Naik</span><span class="tag">Explainer</span></span>
+  <span class="visually-hidden">(opens YouTube in a new tab)</span></span>
+</a></li></ul></section>
+      <section><h2 id="practise">Interview practice</h2><p class="muted">Try answering out loud before you open each one.</p><div><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What problem does MCP solve?</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>It standardises how AI applications connect to tools and data. Instead of building a custom integration for every app and tool pair, a tool is wrapped once as an MCP server and any MCP-capable host can use it.</p></div>
+</details><details class="qa" data-level="easy">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">Explain host, client and server in MCP.</span><span class="lvl">Easy</span></summary>
+  <div class="a"><p>The host is the AI application. It creates one MCP client per connection, and each client talks to one MCP server, which exposes tools, resources and prompts.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">What is the difference between tools, resources and prompts?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>Tools are functions the model decides to call. Resources are read-only data the application chooses to attach as context. Prompts are templates the user picks. They differ in who controls them.</p></div>
+</details><details class="qa" data-level="medium">
+  <summary><span class="plus" aria-hidden="true"></span><span class="q">stdio or Streamable HTTP?</span><span class="lvl">Medium</span></summary>
+  <div class="a"><p>stdio for local servers launched by the host as a subprocess, which is simple and keeps data on the machine. Streamable HTTP for remote or shared servers that many clients reach over the network, with authentication.</p></div>
+</details></div>
+      <p style="margin-top:18px"><a href="../interview.html?topic=mcp">All 5 questions on this topic</a></p></section>
+      <nav class="pager" aria-label="Next and previous topics"><a href="tool-calling.html"><small>Previous</small><strong>Tool calling</strong></a><a class="next" href="agents.html"><small>Next</small><strong>Agents and workflows</strong></a></nav>
+    </article>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-idea">The idea</a></li><li><a href="#what-a-server-can-expose">What a server can expose</a></li><li><a href="#transports">Transports</a></li><li><a href="#build-a-small-server-in-python">Build a small server in Python</a></li><li><a href="#security">Security</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#check">Check yourself</a></li><li><a href="#watch">Watch</a></li><li><a href="#practise">Interview practice</a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Free and open. Your progress stays in this browser.</span>
+    <span><a href="../roadmap.html">Roadmap</a> &nbsp; <a href="../../index.html">Switch track</a> &nbsp; <a href="https://github.com/abhishek-p-git/ai-engineer-course">Source on GitHub</a></span>
+  </div>
+</footer>
+<script>window.AEC = {"key": "aec-applied-v1", "modules": ["builder:0", "builder:1", "builder:2", "builder:3", "builder:4", "builder:5", "builder:6", "models:0", "models:1", "models:2", "models:3", "models:4", "models:5", "models:6", "models:7", "models:8", "prompting:0", "prompting:1", "prompting:2", "prompting:3", "prompting:4", "prompting:5", "prompting:6", "prompting:7", "retrieval:0", "retrieval:1", "retrieval:2", "retrieval:3", "retrieval:4", "retrieval:5", "retrieval:6", "retrieval:7", "retrieval:8", "retrieval:9", "retrieval:10", "retrieval:11", "retrieval:12", "agents:0", "agents:1", "agents:2", "agents:3", "agents:4", "agents:5", "agents:6", "agents:7", "agents:8", "agents:9", "quality:0", "quality:1", "quality:2", "quality:3", "quality:4", "quality:5", "quality:6", "quality:7", "ship:0", "ship:1", "ship:2", "ship:3", "ship:4", "ship:5", "ship:6", "ship:7", "ship:8", "design:0", "design:1", "design:2", "design:3", "design:4"]};</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
